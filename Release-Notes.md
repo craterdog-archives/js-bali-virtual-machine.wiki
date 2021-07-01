@@ -1,1 +1,9 @@
-Coming soon...
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
+### [Version 2.1.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.1.0)
+ * This is the first release of `v2` of the virtual machine. The virtual machine is ready for general use.
+ * It's public interfaces should now be stable, though it is far from bug-free.
+ * From here on out, a minor release (e.g. `v2.x`) should only add new functionality and bug fixes, it should
+ not break existing code that uses it.
+ * Each dot release (e.g. `v2.x.y`) will be for urgent bug fixes.
+

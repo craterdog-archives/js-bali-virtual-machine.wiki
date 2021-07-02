@@ -32,13 +32,13 @@ To whet your appetite, here is an example of a
     $description: "
         This class encapsulates a /Tower of Hanoi/ game with three pegs (A, B, and C) and a
         parameterized number of disks. To play the game do the following:
-        
+
          # Initialize a game with 3 disks.
         `$game := [:]($type: /bali/examples/TowerOfHanoi/v1)`
-        
+
          # Play the game.
         `game.play()`
-        
+
         The output should be:
         `
          1. Move top disk on peg A to peg C
@@ -175,7 +175,7 @@ To whet your appetite, here is an example of a
                 NOTE --Assign the result as the value of the subcomponent.
                 CALL $setSubcomponent WITH 3 ARGUMENTS
                 PULL COMPONENT
-                
+
                 2.EvaluateStatement:
                 NOTE --Place the recipient and the index of its subcomponent on the stack.
                 PUSH ARGUMENT $target
@@ -184,18 +184,18 @@ To whet your appetite, here is an example of a
                 NOTE --Assign the result as the value of the subcomponent.
                 CALL $setSubcomponent WITH 3 ARGUMENTS
                 PULL COMPONENT
-                
+
                 3.EvaluateStatement:
                 PUSH ARGUMENT $numberOfDisks
                 PUSH LITERAL `1`
                 CALL $range WITH 2 ARGUMENTS
                 SAVE REGISTER $disks
-                
+
                 4.WithStatement:
                 LOAD REGISTER $disks
                 SEND $iterator TO COMPONENT
                 SAVE REGISTER $iterator-2
-                
+
                 4.1.ConditionClause:
                 LOAD REGISTER $iterator-2
                 SEND $hasNext TO COMPONENT
@@ -203,7 +203,7 @@ To whet your appetite, here is an example of a
                 LOAD REGISTER $iterator-2
                 SEND $next TO COMPONENT
                 SAVE REGISTER $n
-                
+
                 4.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
@@ -217,13 +217,13 @@ To whet your appetite, here is an example of a
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $addItem TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 4.ConditionRepeat:
                 JUMP TO 4.1.ConditionClause
-                
+
                 4.WithStatementDone:
                 SKIP INSTRUCTION
-                
+
                 5.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -239,7 +239,7 @@ To whet your appetite, here is an example of a
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 6.ReturnStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`
@@ -321,11 +321,11 @@ To whet your appetite, here is an example of a
             $instructions: "
                 1.IfStatement:
                 SKIP INSTRUCTION
-                
+
                 1.1.ConditionClause:
                 PUSH ARGUMENT $height
                 JUMP TO 1.IfStatementDone ON FALSE
-                
+
                 1.1.1.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -343,7 +343,7 @@ To whet your appetite, here is an example of a
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 1.1.2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -355,7 +355,7 @@ To whet your appetite, here is an example of a
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveDisk TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 1.1.3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 NOTE --Place a list of the message arguments on the stack.
@@ -373,7 +373,7 @@ To whet your appetite, here is an example of a
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $moveTower TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 1.IfStatementDone:
                 LOAD REGISTER $result-1
                 PULL RESULT
@@ -435,7 +435,7 @@ To whet your appetite, here is an example of a
                 CALL $subcomponent WITH 2 ARGUMENTS
                 SEND $removeItem TO COMPONENT
                 SAVE REGISTER $disk
-                
+
                 2.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$pegs`
@@ -449,7 +449,7 @@ To whet your appetite, here is an example of a
                 NOTE --Send the message with its arguments to the recipient.
                 SEND $addItem TO COMPONENT WITH ARGUMENTS
                 SAVE REGISTER $result-1
-                
+
                 3.EvaluateStatement:
                 PUSH ARGUMENT $target
                 PUSH LITERAL `$steps`

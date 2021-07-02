@@ -24,7 +24,8 @@ Minor releases (e.g. v2.x) and emergency bug patches (e.g. v2.x.y) should **neve
 for the virtual machine.
 
 ### An Example Type Document
-To whet your appetite, here is a short example of a compiled type document that implements the
+To whet your appetite, here is an example of a
+[compiled](https://github.com/craterdog-bali/js-bali-type-compiler/wiki) type document that implements the
 [Tower of Hanoi](https://en.wikipedia.org/wiki/Tower_of_Hanoi) game.
 ```
 [

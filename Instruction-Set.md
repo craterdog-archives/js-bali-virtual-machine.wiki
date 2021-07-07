@@ -139,107 +139,107 @@ the handler stack.  The bytecode for this instruction has the form:
 This instruction causes a component that is defined by the modifier and operand to be
 retrieved and loaded onto the component stack.
 
-#### LOAD REGISTER symbol
-The `LOAD` instruction with a `REGISTER` modifier loads, onto the component stack, the
-value currently saved in the register identified by the symbol operand.  The bytecode for
+#### LOAD VARIABLE symbol
+The `LOAD` instruction with a `VARIABLE` modifier loads, onto the component stack, the
+value currently saved in the variable identified by the symbol operand.  The bytecode for
 this instruction has the form:
 ```
-  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### LOAD DOCUMENT symbol
 The `LOAD` instruction with a `DOCUMENT` modifier loads, onto the component stack, the
-document whose name or citation is saved in the register identified by the symbol operand.
+document whose name or citation is saved in the variable identified by the symbol operand.
 The bytecode for this instruction has the form:
 ```
-  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### LOAD CONTRACT symbol
 The `LOAD` instruction with a `CONTRACT` modifier loads, onto the component stack, the
-contract whose name is saved in the register identified by the symbol operand.  The bytecode
+contract whose name is saved in the variable identified by the symbol operand.  The bytecode
 for this instruction has the form:
 ```
-  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### LOAD MESSAGE symbol
 The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack, a message
-randomly chosen from the message bag whose name is saved in the register identified by the
+randomly chosen from the message bag whose name is saved in the variable identified by the
 symbol operand.  The bytecode for this instruction has the form:
 ```
-  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 ### SAVE
 This instruction causes the component that is on top of the component stack to be saved in
 the location defined by the modifier and operand.
 
-#### SAVE REGISTER symbol
-The `SAVE` instruction with a `REGISTER` modifier removes the component that is currently
-on top of the component stack and saves it in the register identified by the symbol operand.
+#### SAVE VARIABLE symbol
+The `SAVE` instruction with a `VARIABLE` modifier removes the component that is currently
+on top of the component stack and saves it in the variable identified by the symbol operand.
 The bytecode for this instruction has the form:
 ```
-  [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### SAVE DOCUMENT symbol
 The `SAVE` instruction with a `DOCUMENT` modifier removes the component that is currently
 on top of the component stack and saves it in the document repository as a document whose
-name or citation is saved in the register identified by the symbol operand.  The bytecode
+name or citation is saved in the variable identified by the symbol operand.  The bytecode
 for this instruction has the form:
 ```
-  [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### SAVE CONTRACT symbol
 The `SAVE` instruction with a `CONTRACT` modifier removes the component that is currently
 on top of the component stack and saves it in the document repository as a contract whose
-name is saved in the register identified by the symbol operand.  The bytecode for this
+name is saved in the variable identified by the symbol operand.  The bytecode for this
 instruction has the form:
 ```
-  [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### SAVE MESSAGE symbol
 The `SAVE` instruction with a `MESSAGE` modifier removes the message that is currently
 on top of the component stack and adds it to the message bag whose name is saved in the
-register identified by the symbol operand.  The bytecode for this instruction has the form:
+variable identified by the symbol operand.  The bytecode for this instruction has the form:
 ```
-  [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 ### DROP
 This instruction causes a component that is defined by the modifier and operand to be
 dropped from the environment.
 
-#### DROP REGISTER symbol
-The `DROP` instruction with a `REGISTER` modifier drops the value currently saved in the
-register identified by the symbol operand.  The bytecode for this instruction has the form:
+#### DROP VARIABLE symbol
+The `DROP` instruction with a `VARIABLE` modifier drops the value currently saved in the
+variable identified by the symbol operand.  The bytecode for this instruction has the form:
 ```
-  [10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### DROP DOCUMENT symbol
 The `DROP` instruction with a `DOCUMENT` modifier drops the document whose citation is saved in
-the register identified by the symbol operand.  The bytecode for this instruction has the form:
+the variable identified by the symbol operand.  The bytecode for this instruction has the form:
 ```
-  [10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### DROP CONTRACT symbol
 The `DROP` instruction with a `CONTRACT` modifier drops the contract whose name is saved in
-the register identified by the symbol operand.  The bytecode for this instruction has the form:
+the variable identified by the symbol operand.  The bytecode for this instruction has the form:
 ```
-  [10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 #### DROP MESSAGE symbol
 The `DROP` instruction with a `MESSAGE` modifier drops, from its message bag, the message
-that is saved in the register identified by the symbol operand.  The bytecode for this
+that is saved in the variable identified by the symbol operand.  The bytecode for this
 instruction has the form:
 ```
-  [10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the register
+  [10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
 ```
 
 ### CALL

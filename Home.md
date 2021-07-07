@@ -31,7 +31,7 @@ example shows the machine instructions that implement a "Hello World!" example.
 1.PublishStatement:
 NOTE --Save the name of the global event bag.
 PUSH LITERAL `/bali/vm/events/v1`
-SAVE REGISTER $bag-1
+SAVE VARIABLE $bag-1
 NOTE --Publish an event to the global event bag.
 PUSH LITERAL `"Hello World!"`
 SAVE MESSAGE $bag-1
@@ -42,10 +42,10 @@ There are only eight types of instructions in the Bali Virtual Machine™ instru
 to be simple and operates at a higher level of abstraction than most virtual machine instruction sets.
  * `JUMP` - move the address pointer to the specified address either conditionally or unconditionally.
  * `PUSH` - pushes an item (handler, literal, constant, or argument) onto the stack.
- * `PULL` - pulls the top item (handler, component, result, or exception) from the stack.
- * `LOAD` - loads an item (register, document, contract, or message) from the environment onto the stack.
- * `SAVE` - saves the top item (register, document, contract, or message) from the stack into the environment.
- * `DROP` - drops an item (register, document, contract, or message) from the environment.
+ * `PULL` - pulls the top item (handler, component, result, or exception) off of the stack.
+ * `LOAD` - loads onto the stack an item from the environment (variable, document, contract, or message).
+ * `SAVE` - saves the top item from the stack into the environment as a (variable, document, contract, or message).
+ * `DROP` - drops from the environment an item (variable, document, contract, or message).
  * `CALL` - calls an intrisic function with zero to three arguments.
  * `SEND` - sends a message to a target component or document with optional arguments.
 

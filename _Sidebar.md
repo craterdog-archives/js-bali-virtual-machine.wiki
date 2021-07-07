@@ -1,4 +1,5 @@
  * [Project Overview](Home)
+ * [System Architecture](System-Architecture)
  * [Instruction Set](Instruction-Set)
  * [Instruction Notation](Instruction-Notation)
  * [Intrinsic Functions](Intrinsic-Functions)

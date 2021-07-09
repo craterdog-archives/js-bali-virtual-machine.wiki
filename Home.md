@@ -3,7 +3,7 @@
 ### Musings
 
 ![Robin's Egg](docs/images/RobinEgg.jpg)
-> "From _simple_ stirrings 'neath turquoise shell, springs _complexity_ beyond Imagination"
+> "From _simple_ stirrings 'neath turquoise shell, springs _complexity_ beyond Imagination" —the craterdog
 
 ### Welcome
 You have arrived at version 2 of the _Bali Virtual Machine™_ project. Whereas, the

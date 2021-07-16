@@ -30,20 +30,20 @@ The logical components must be of the same type.
 ### $arccosine($ratio)
 This function returns the angle that is the inverse cosine of the specified ratio of sides of
 a triangle.
- * $ratio: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $ratio: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
  * $result: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
 
 ### $arcsine($ratio)
 This function returns the angle that is the inverse sine of the specified ratio of sides of a
 triangle.
- * $ratio: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $ratio: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
  * $result: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
 
 ### $arctangent($opposite, $adjacent)
 This function returns the angle that is the inverse tangent of the ratio of the specified
 sides of a triangle.
- * $opposite: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
- * $adjacent: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $opposite: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
+ * $adjacent: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
  * $result: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
 
 ### $areEqual($first, $second)
@@ -77,10 +77,10 @@ This function returns the attribute value associated with the specified key from
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
-### $attributes($composite, $keys)
+### $attributes($catalog, $keys)
 This function returns a list of the attribute values associated with the specified list of keys from the
-specified composite.
- * $composite: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
+specified catalog.
+ * $catalog: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $keys: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)($itemType: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali))
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
 
@@ -89,28 +89,28 @@ This function returns as text the authority part of the specified reference.
  * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $base2($binary, $indentation)
+### $base2($binary, [$indentation])
 This function returns as text a base 2 encoding of the specified binary string prepending the
 specified indentation to each line.
  * $binary: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
  * $indentation: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `0..10`)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $base16($binary, $indentation)
+### $base16($binary, [$indentation])
 This function returns as text a base 16 encoding of the specified binary string prepending the
 specified indentation to each line.
  * $binary: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
  * $indentation: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `0..10`)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $base32($binary, $indentation)
+### $base32($binary, [$indentation])
 This function returns as text a base 32 encoding of the specified binary string prepending the
 specified indentation to each line.
  * $binary: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
  * $indentation: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `0..10`)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $base64($binary, $indentation)
+### $base64($binary, [$indentation])
 This function returns as text a base 64 encoding of the specified binary string prepending the
 specified indentation to each line.
  * $binary: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
@@ -136,7 +136,7 @@ This function returns a binary string containing the bytes that make up the spec
  * $tag: [/bali/elements/Tag](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Tag.bali)
  * $result: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
 
-### $catalog($items, [$parameters])
+### $catalog([$items], [$parameters])
 This function returns a new catalog containing the specified items and parameterized
 using the specified parameters.
  * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
@@ -218,7 +218,7 @@ This function determines whether or not the specified item is contained in the s
 This function returns a number that is the ratio of the adjacent side to the hypotenuse of a right
 triangle with the specified angle.
  * $angle: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
 
 ### $day($moment)
 This function returns a number representing the day part of the specified moment.
@@ -240,7 +240,7 @@ the specified (default) value if it is `false`.
 ### $degrees($angle)
 This function returns the number of degrees that is represented by the specified angle.
  * $angle: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)($range: `-180..180`)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)($range: `-180..180`)
 
 ### $difference($first, $second)
 This function returns the difference between the two specified scalables.  Both scalables must
@@ -249,7 +249,7 @@ be of the same type.
  * $second: [/bali/interfaces/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Scalable.bali)
  * $result: [/bali/interfaces/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Scalable.bali)
 
-### $document($component, $indentation)
+### $document($component, [$indentation])
 This function returns a text document representation of the specified component prepending
 the specified indentation to each line.
  * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
@@ -359,7 +359,7 @@ specified style sheet for formatting.
 ### $imaginary($number)
 This function returns the imaginary part of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
 
 ### $index($sequential, $item)
 This function returns the index of the specified item in the specified sequence
@@ -500,7 +500,7 @@ version string.
  * $version: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)($itemType: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali))
 
-### $list($items, [$parameters])
+### $list([$items], [$parameters])
 This function returns a new list containing the specified items and parameterized
 using the specified parameters.
  * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
@@ -517,7 +517,7 @@ of the specified number value.
 ### $magnitude($number)
 This function returns the magnitude of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
 
 ### $millisecond($moment)
 This function returns a number representing the millisecond part of the specified moment.
@@ -554,7 +554,7 @@ This function returns the item following the current slot position for the speci
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
-### $nextVersion($version, $level)
+### $nextVersion($version, [$level])
 This function returns the next version string for the specified version string incremented at
 the specified level.
  * $version: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
@@ -632,7 +632,7 @@ This function returns as text the query part of the specified reference.
  * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $queue($items, [$parameters])
+### $queue([$items], [$parameters])
 This function returns a new queue containing the specified items and parameterized
 using the specified parameters.
  * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
@@ -649,7 +649,7 @@ specified number.
 ### $radians($angle)
 This function returns the number of radians that is represented by the specified angle.
  * $angle: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)($range: `-π..π`)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)($range: `-π..π`)
 
 ### $range([$first], [$last], [$parameters])
 This function returns a range element defined by the specified first and last numbers and
@@ -659,10 +659,10 @@ parameterized by the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/elements/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Range.bali)
 
-### $real($continuous)
-This function returns the value of a continuous component as a real number.
- * $continuous: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+### $real($numerical)
+This function returns the value of a numerical component as a real number.
+ * $numerical: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
 
 ### $reciprocal($number)
 This function returns the number that is the reciprocal of the specified number.
@@ -747,7 +747,7 @@ The logical components must be of the same type.
 ### $scaled($scalable, $factor)
 This function returns the specified scalable component multiplied by the specified factor.
  * $scalable: [/bali/interfaces/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Scalable.bali)
- * $factor: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $factor: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
  * $result: [/bali/interfaces/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Scalable.bali)
 
 ### $scheme($reference)
@@ -765,7 +765,7 @@ This function returns the number of seconds in the specified duration.
  * $duration: [/bali/elements/Duration](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Duration.bali)
  * $result: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
 
-### $set($items, [$parameters])
+### $set([$items], [$parameters])
 This function returns a new set containing the specified items and parameterized
 using the specified parameters.
  * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
@@ -805,7 +805,7 @@ This function randomly shuffles the order of the items in the specified list.  T
 This function returns a number that is the ratio of the opposite side to the hypotenuse of a right
 triangle with the specified angle.
  * $angle: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
 
 ### $size($sequential)
 This function returns the number of items that are in the specified sequence.
@@ -818,7 +818,7 @@ updated sortable collection is returned.
  * $sortable: [/bali/interfaces/Sortable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Sequential.bali)
  * $result: [/bali/interfaces/Sortable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Sequential.bali)
 
-### $stack($items, [$parameters])
+### $stack([$items], [$parameters])
 This function returns a new stack containing the specified items and parameterized
 using the specified parameters.
  * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
@@ -850,7 +850,7 @@ the specified interface name.
  * $interface: [/bali/elements/Name](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Name.bali)
  * $result: [/bali/elements/Probability](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Probability.bali)($boolean: `true`)
 
-### $tag($size)
+### $tag([$size])
 This function returns a new random tag with the specified number of bytes.
  * $size: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `1..64`)
  * $result: [/bali/elements/Tag](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Tag.bali)
@@ -859,7 +859,7 @@ This function returns a new random tag with the specified number of bytes.
 This function returns a number that is the ratio of the opposite side to the adjacent side of a
 right triangle with the specified angle.
  * $angle: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
- * $result: [/bali/interfaces/Continuous](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Continuous.bali)
+ * $result: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
 
 ### $toEnd($iterator)
 This function moves the specified iterator to the slot that is just past the last item in the
@@ -886,7 +886,7 @@ sequence being iterated over.
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
 
-### $tree($type, $children)
+### $tree($type, [$children])
 This function returns a new tree component of the specified type name containing the specified
 children nodes.
  * $type: [/bali/elements/Name](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Name.bali)

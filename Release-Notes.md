@@ -1,5 +1,12 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.5.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.5.0)
+ * Fixed the call to handle a processor exception so that it now calls the `PULL EXCEPTION` instruction
+   instead of the old `HANDLE EXCEPTION` instruction which no longer exists.
+
+### [Version 2.4.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.4.0)
+ * Updated package dependencies to latest versions of the bali packages.
+
 ### [Version 2.3.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.3.0)
  * Changed the `REGISTER` modifier to `VARIABLE` in the instruction set grammar to be consistent with the
  virtual machine implementation.

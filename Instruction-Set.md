@@ -3,7 +3,7 @@
 ### Instruction Set
 The Bali Virtual Machine™ supports an instruction set consisting of eight instructions, each
 with four modifiers and an optional operand:
- * [JUMP](#JUMP) - Jump Conditionally
+ * [JUMP](#JUMP) - Jump (Un)Conditionally
  * [PUSH](#PUSH) - Push onto Stack
  * [PULL](#PULL) - PULL from Stack
  * [LOAD](#LOAD) - Load from Environment

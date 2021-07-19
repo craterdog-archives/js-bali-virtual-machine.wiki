@@ -3,13 +3,13 @@
 ### The JUMP Instruction
 The JUMP instruction tells the processor to update the current address to point to a different
 bytecode instruction.  The resulting address depends on one of the following modifiers:
- * [TO NEXT INSTRUCTION](#TO-NEXT-INSTRUCTION) - Jump to the next address (essentially a NOOP).
- * [TO LABEL](#TO-LABEL) - Jump to the address specified in the operand.
- * [TO LABEL ON NONE](#TO-LABEL-ON-NONE) - Jump to the address specified in the operand if the
+ * [TO NEXT INSTRUCTION](#JUMP-TO-NEXT-INSTRUCTION) - Jump to the next address (essentially a NOOP).
+ * [TO LABEL](#JUMP-TO-label) - Jump to the address specified in the operand.
+ * [TO LABEL ON NONE](#JUMP-TO-label-ON-NONE) - Jump to the address specified in the operand if the
    component on top of the stack has a value of `none`, otherwise jump to the next address.
- * [TO LABEL ON TRUE](#TO-LABEL-ON-TRUE) - Jump to the address specified in the operand if the
+ * [TO LABEL ON TRUE](#JUMP-TO-label-ON-TRUE) - Jump to the address specified in the operand if the
    component on top of the stack has a value of `true`, otherwise jump to the next address.
- * [TO LABEL ON FALSE](#TO-LABEL-ON-FALSE) - Jump to the address specified in the operand if the
+ * [TO LABEL ON FALSE](#JUMP-TO-label-ON-FALSE) - Jump to the address specified in the operand if the
    component on top of the stack has a value of `false`, otherwise jump to the next address.
 
 The operand contains the target address for the JUMP instruction in the range `0x001..0x7FF`,

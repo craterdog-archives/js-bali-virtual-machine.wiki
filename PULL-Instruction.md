@@ -56,9 +56,13 @@ bytecode for this instruction has the form:
 ![PULL RESULT - After](docs/images/PULL-RESULT-After.jpg)
 
 ### PULL EXCEPTION
-The `PULL` instruction with a `EXCEPTION` modifier pulls the component that is currently on
-the component stack off and passes it to the exception handler that is currently on top of
-the handler stack.  The bytecode for this instruction has the form:
+The `PULL` instruction with an `EXCEPTION` modifier pulls the exception handler address
+that is currently on the handler stack off and uses it as the address of the next
+instruction to be executed.  If the handler stack is empty, the context that is on top
+of the context stack is used to replace the current context and its handler stack is
+used.  If there are no more contexts, the exception that is on top of the component
+stack is returned as an unhandled exception.  The bytecode for this
+instruction has the form:
 ```
   [01011000][00000000]
 ```

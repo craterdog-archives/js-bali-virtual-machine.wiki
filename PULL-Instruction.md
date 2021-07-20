@@ -11,9 +11,11 @@ on the handler stack off and discards it.  The bytecode for this instruction has
 ```
 
 #### Example Context Before Execution
+
 ![PULL HANDLER - Before](docs/images/PULL-HANDLER-Before.jpg)
 
 #### Example Context After Execution
+
 ![PULL HANDLER - After](docs/images/PULL-HANDLER-After.jpg)
 
 #### PULL COMPONENT
@@ -24,9 +26,11 @@ the component stack off and discards it.  The bytecode for this instruction has 
 ```
 
 #### Example Context Before Execution
+
 ![PULL COMPONENT - Before](docs/images/PULL-COMPONENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![PULL COMPONENT - After](docs/images/PULL-COMPONENT-After.jpg)
 
 #### PULL RESULT
@@ -38,9 +42,11 @@ bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![PULL RESULT - Before](docs/images/PULL-RESULT-Before.jpg)
 
 #### Example Context After Execution
+
 ![PULL RESULT - After](docs/images/PULL-RESULT-After.jpg)
 
 #### PULL EXCEPTION
@@ -52,8 +58,10 @@ the handler stack.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![PULL EXCEPTION - Before](docs/images/PULL-EXCEPTION-Before.jpg)
 
 #### Example Context After Execution
+
 ![PULL EXCEPTION - After](docs/images/PULL-EXCEPTION-After.jpg)
 

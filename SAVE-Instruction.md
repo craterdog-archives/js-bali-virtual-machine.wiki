@@ -11,9 +11,11 @@ The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SAVE VARIABLE - Before](docs/images/SAVE-VARIABLE-Before.jpg)
 
 #### Example Context After Execution
+
 ![SAVE VARIABLE - After](docs/images/SAVE-VARIABLE-After.jpg)
 
 #### SAVE DOCUMENT symbol
@@ -26,9 +28,11 @@ for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SAVE DOCUMENT - Before](docs/images/SAVE-DOCUMENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![SAVE DOCUMENT - After](docs/images/SAVE-DOCUMENT-After.jpg)
 
 #### SAVE CONTRACT symbol
@@ -41,9 +45,11 @@ instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SAVE CONTRACT - Before](docs/images/SAVE-CONTRACT-Before.jpg)
 
 #### Example Context After Execution
+
 ![SAVE CONTRACT - After](docs/images/SAVE-CONTRACT-After.jpg)
 
 #### SAVE MESSAGE symbol
@@ -55,8 +61,10 @@ variable identified by the symbol operand.  The bytecode for this instruction ha
 ```
 
 #### Example Context Before Execution
+
 ![SAVE MESSAGE - Before](docs/images/SAVE-MESSAGE-Before.jpg)
 
 #### Example Context After Execution
+
 ![SAVE MESSAGE - After](docs/images/SAVE-MESSAGE-After.jpg)
 

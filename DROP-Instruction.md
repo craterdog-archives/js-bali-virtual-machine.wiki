@@ -10,9 +10,11 @@ variable identified by the symbol operand.  The bytecode for this instruction ha
 ```
 
 #### Example Context Before Execution
+
 ![DROP VARIABLE - Before](docs/images/DROP-VARIABLE-Before.jpg)
 
 #### Example Context After Execution
+
 ![DROP VARIABLE - After](docs/images/DROP-VARIABLE-After.jpg)
 
 #### DROP DOCUMENT symbol
@@ -23,9 +25,11 @@ the variable identified by the symbol operand.  The bytecode for this instructio
 ```
 
 #### Example Context Before Execution
+
 ![DROP DOCUMENT - Before](docs/images/DROP-DOCUMENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![DROP DOCUMENT - After](docs/images/DROP-DOCUMENT-After.jpg)
 
 #### DROP CONTRACT symbol
@@ -36,9 +40,11 @@ the variable identified by the symbol operand.  The bytecode for this instructio
 ```
 
 #### Example Context Before Execution
+
 ![DROP CONTRACT - Before](docs/images/DROP-CONTRACT-Before.jpg)
 
 #### Example Context After Execution
+
 ![DROP CONTRACT - After](docs/images/DROP-CONTRACT-After.jpg)
 
 #### DROP MESSAGE symbol
@@ -50,8 +56,10 @@ instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![DROP MESSAGE - Before](docs/images/DROP-MESSAGE-Before.jpg)
 
 #### Example Context After Execution
+
 ![DROP MESSAGE - After](docs/images/DROP-MESSAGE-After.jpg)
 

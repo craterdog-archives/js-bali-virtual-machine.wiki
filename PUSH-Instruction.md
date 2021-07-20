@@ -23,9 +23,11 @@ the form:
 ```
 
 #### Example Context Before Execution
+
 ![PUSH HANDLER - Before](docs/images/PUSH-HANDLER-Before.jpg)
 
 #### Example Context After Execution
+
 ![PUSH HANDLER - After](docs/images/PUSH-HANDLER-After.jpg)
 
 #### PUSH LITERAL literal
@@ -36,9 +38,11 @@ component stack.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![PUSH LITERAL - Before](docs/images/PUSH-LITERAL-Before.jpg)
 
 #### Example Context After Execution
+
 ![PUSH LITERAL - After](docs/images/PUSH-LITERAL-After.jpg)
 
 #### PUSH CONSTANT symbol
@@ -49,9 +53,11 @@ operand onto the component stack.  The bytecode for this instruction has the for
 ```
 
 #### Example Context Before Execution
+
 ![PUSH CONSTANT - Before](docs/images/PUSH-CONSTANT-Before.jpg)
 
 #### Example Context After Execution
+
 ![PUSH CONSTANT - After](docs/images/PUSH-CONSTANT-After.jpg)
 
 #### PUSH ARGUMENT symbol
@@ -62,8 +68,10 @@ operand onto the component stack.  The bytecode for this instruction has the for
 ```
 
 #### Example Context Before Execution
+
 ![PUSH ARGUMENT - Before](docs/images/PUSH-ARGUMENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![PUSH ARGUMENT - After](docs/images/PUSH-ARGUMENT-After.jpg)
 

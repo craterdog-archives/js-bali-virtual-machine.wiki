@@ -12,9 +12,11 @@ The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![CALL WITH NO ARGUMENTS - Before](docs/images/CALL-WITH-NO-ARGUMENTS-Before.jpg)
 
 #### Example Context After Execution
+
 ![CALL WITH NO ARGUMENTS - After](docs/images/CALL-WITH-NO-ARGUMENTS-After.jpg)
 
 #### CALL symbol WITH 1 ARGUMENT
@@ -27,9 +29,11 @@ component stack.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![CALL WITH 1 ARGUMENT - Before](docs/images/CALL-WITH-1-ARGUMENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![CALL WITH 1 ARGUMENT - After](docs/images/CALL-WITH-1-ARGUMENT-After.jpg)
 
 #### CALL symbol WITH 2 ARGUMENTS
@@ -42,9 +46,11 @@ component stack.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![CALL WITH 2 ARGUMENTS - Before](docs/images/CALL-WITH-2-ARGUMENTS-Before.jpg)
 
 #### Example Context After Execution
+
 ![CALL WITH 2 ARGUMENTS - After](docs/images/CALL-WITH-2-ARGUMENTS-After.jpg)
 
 #### CALL symbol WITH 3 ARGUMENTS
@@ -57,8 +63,10 @@ the component stack.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![CALL WITH 3 ARGUMENTS - Before](docs/images/CALL-WITH-3-ARGUMENTS-Before.jpg)
 
 #### Example Context After Execution
+
 ![CALL WITH 3 ARGUMENTS - After](docs/images/CALL-WITH-3-ARGUMENTS-After.jpg)
 

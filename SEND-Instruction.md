@@ -14,9 +14,11 @@ The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SEND TO COMPONENT - Before](docs/images/SEND-TO-COMPONENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![SEND TO COMPONENT - After](docs/images/SEND-TO-COMPONENT-After.jpg)
 
 #### SEND symbol TO COMPONENT WITH ARGUMENTS
@@ -29,9 +31,11 @@ The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SEND TO COMPONENT WITH ARGUMENTS- Before](docs/images/SEND-TO-COMPONENT-WITH-ARGUMENTS-Before.jpg)
 
 #### Example Context After Execution
+
 ![SEND TO COMPONENT WITH ARGUMENTS- After](docs/images/SEND-TO-COMPONENT-WITH-ARGUMENTS-After.jpg)
 
 #### SEND symbol TO DOCUMENT
@@ -44,9 +48,11 @@ virtual processor.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SEND TO DOCUMENT - Before](docs/images/SEND-TO-DOCUMENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![SEND TO DOCUMENT - After](docs/images/SEND-TO-DOCUMENT-After.jpg)
 
 #### SEND symbol TO DOCUMENT WITH ARGUMENTS
@@ -60,8 +66,10 @@ processor.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![SEND TO DOCUMENT WITH ARGUMENTS - Before](docs/images/SEND-TO-DOCUMENT-WITH-ARGUMENTS-Before.jpg)
 
 #### Example Context After Execution
+
 ![SEND TO DOCUMENT WITH ARGUMENTS - After](docs/images/SEND-TO-DOCUMENT-WITH-ARGUMENTS-After.jpg)
 

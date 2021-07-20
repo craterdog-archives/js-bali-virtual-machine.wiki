@@ -11,9 +11,11 @@ this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![LOAD VARIABLE - Before](docs/images/LOAD-VARIABLE-Before.jpg)
 
 #### Example Context After Execution
+
 ![LOAD VARIABLE - After](docs/images/LOAD-VARIABLE-After.jpg)
 
 #### LOAD DOCUMENT symbol
@@ -25,9 +27,11 @@ The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![LOAD DOCUMENT - Before](docs/images/LOAD-DOCUMENT-Before.jpg)
 
 #### Example Context After Execution
+
 ![LOAD DOCUMENT - After](docs/images/LOAD-DOCUMENT-After.jpg)
 
 #### LOAD CONTRACT symbol
@@ -39,9 +43,11 @@ for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![LOAD CONTRACT - Before](docs/images/LOAD-CONTRACT-Before.jpg)
 
 #### Example Context After Execution
+
 ![LOAD CONTRACT - After](docs/images/LOAD-CONTRACT-After.jpg)
 
 #### LOAD MESSAGE symbol
@@ -53,8 +59,10 @@ symbol operand.  The bytecode for this instruction has the form:
 ```
 
 #### Example Context Before Execution
+
 ![LOAD MESSAGE - Before](docs/images/LOAD-MESSAGE-Before.jpg)
 
 #### Example Context After Execution
+
 ![LOAD MESSAGE - After](docs/images/LOAD-MESSAGE-After.jpg)
 

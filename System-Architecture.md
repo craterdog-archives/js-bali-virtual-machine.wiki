@@ -1,10 +1,16 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### Musings
+
+![Ant](docs/images/Ant.jpg)
+> "The simple ant, way down inside, produces greatness when multiplied." —the craterdog
+
 ### Overview
 The Bali Virtual Machine™ consists of a set of _processors_ that run (on demand) in the Bali Nebula™ and are
 used to execute _tasks_.  When a new task is placed in the virtual machine's task bag, an instance of a
 processor is spawned and handed the task to execute.  Once the processor has finished executing the task, or
 an unhandled exception is thrown by the task, the processor is given another task to execute or is shutdown.
+
 ![Architecture](docs/images/Architecture.jpg)
 
  1. A new task is created when the virtual machine removes a _message_ from the message bag and spawns a new
@@ -22,6 +28,7 @@ an unhandled exception is thrown by the task, the processor is given another tas
 
 ### Processor
 Each processor operates on a single task at a time.
+
 ![Processor](docs/images/Processor.jpg)
 
 A task maintains the set of attributes that capture the current processing state for the task. This state

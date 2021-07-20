@@ -3,7 +3,7 @@
 ### Musings
 
 ![Ant](docs/images/Ant.jpg)
-> "The simple ant, way down inside, produces greatness when multiplied." —the craterdog
+> "The simple ant, way down inside, can do great things when multiplied." —the craterdog
 
 ### Overview
 The Bali Virtual Machine™ consists of a set of _processors_ that run (on demand) in the Bali Nebula™ and are

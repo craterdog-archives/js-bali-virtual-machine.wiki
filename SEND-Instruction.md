@@ -1,3 +1,5 @@
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
 ### SEND
 This instruction causes the virtual processor to send a message with optional arguments to
 the component or document defined by the modifier and operand. If the target is a component

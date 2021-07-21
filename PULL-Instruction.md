@@ -1,5 +1,7 @@
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
 ### PULL
-The PULL instruction causes the component (or the exception handler address) that is currently
+The `PULL` instruction causes the component (or the exception handler address) that is currently
 on top of the component (or the exception handler) stack to be pulled off and potentially used
 for a specific purpose that depends on the specified modifier:
  * [HANDLER](#PULL-HANDLER)

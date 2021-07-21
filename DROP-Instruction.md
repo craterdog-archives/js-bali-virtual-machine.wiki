@@ -1,3 +1,5 @@
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
 ### DROP
 This instruction causes a component that is defined by the modifier and operand to be
 dropped from the environment.

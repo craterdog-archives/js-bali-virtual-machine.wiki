@@ -1,3 +1,5 @@
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
 ### SAVE
 This instruction causes the component that is on top of the component stack to be saved in
 the location defined by the modifier and operand.

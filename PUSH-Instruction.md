@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### The PUSH Instruction
-The PUSH instruction causes a component (or an exception handler address) to be pushed onto the
+The `PUSH` instruction causes a component (or an exception handler address) to be pushed onto the
 component (or the exception handler) stack.  The type of component or address depends on the
 specified modifier:
  * [HANDLER](#PUSH-HANDLER-label)

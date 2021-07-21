@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### The JUMP Instruction
-The JUMP instruction tells the processor to update the current address to point to a different
+The `JUMP` instruction tells the processor to update the current address to point to a different
 bytecode instruction.  The resulting address depends on one of the following modifiers:
  * [TO NEXT INSTRUCTION](#JUMP-TO-NEXT-INSTRUCTION)
  * [TO label](#JUMP-TO-label)

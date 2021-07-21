@@ -1,13 +1,21 @@
-### LOAD
-This instruction causes a component that is defined by the modifier and operand to be
-retrieved and loaded onto the component stack.
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
-#### LOAD VARIABLE symbol
+### The LOAD Instruction
+The `LOAD` instruction causes a component to be retrieved from the cloud environment and loaded
+onto the component stack.  The source of the component depends on the specified modifier:
+ * [VARIABLE](#LOAD-VARIABLE-variable)
+ * [DOCUMENT](#LOAD-DOCUMENT-citation)
+ * [CONTRACT](#LOAD-CONTRACT-name)
+ * [MESSAGE](#LOAD-MESSAGE-bag)
+
+The operand contains an index value in the range `1..2047`.
+
+#### LOAD VARIABLE variable
 The `LOAD` instruction with a `VARIABLE` modifier loads, onto the component stack, the
-value currently saved in the variable identified by the symbol operand.  The bytecode for
-this instruction has the form:
+value that is currently saved in the variable identified by the variable operand.  The
+bytecode for this instruction has the form:
 ```
-  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the component
 ```
 
 #### Example Context Before Execution
@@ -18,12 +26,12 @@ this instruction has the form:
 
 ![LOAD VARIABLE - After](docs/images/LOAD-VARIABLE-After.jpg)
 
-#### LOAD DOCUMENT symbol
+#### LOAD DOCUMENT citation
 The `LOAD` instruction with a `DOCUMENT` modifier loads, onto the component stack, the
-document whose name or citation is saved in the variable identified by the symbol operand.
+document whose citation is saved in the variable identified by the citation operand.
 The bytecode for this instruction has the form:
 ```
-  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation
 ```
 
 #### Example Context Before Execution
@@ -34,12 +42,12 @@ The bytecode for this instruction has the form:
 
 ![LOAD DOCUMENT - After](docs/images/LOAD-DOCUMENT-After.jpg)
 
-#### LOAD CONTRACT symbol
+#### LOAD CONTRACT name
 The `LOAD` instruction with a `CONTRACT` modifier loads, onto the component stack, the
-contract whose name is saved in the variable identified by the symbol operand.  The bytecode
+contract whose name is saved in the variable identified by the name operand.  The bytecode
 for this instruction has the form:
 ```
-  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name
 ```
 
 #### Example Context Before Execution
@@ -50,12 +58,12 @@ for this instruction has the form:
 
 ![LOAD CONTRACT - After](docs/images/LOAD-CONTRACT-After.jpg)
 
-#### LOAD MESSAGE symbol
+#### LOAD MESSAGE bag
 The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack, a message
 randomly chosen from the message bag whose name is saved in the variable identified by the
-symbol operand.  The bytecode for this instruction has the form:
+bag operand.  The bytecode for this instruction has the form:
 ```
-  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the bag
 ```
 
 #### Example Context Before Execution

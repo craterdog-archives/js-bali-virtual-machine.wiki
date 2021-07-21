@@ -1,3 +1,5 @@
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
 ### CALL
 This instruction causes the virtual processor to call the intrinsic function defined by
 the modifier and operand. The result of the function is placed on top of the component

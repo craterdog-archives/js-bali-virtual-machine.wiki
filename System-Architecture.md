@@ -56,11 +56,11 @@ An invocation context consists of the following attributes.
  * **target** - the component that is the target of the sent message.
  * **message** - the symbol representing the message that was sent.
  * **arguments** - the list of components that were passed as arguments associated with the message.
- * **bytecode** - the list of the two byte representation for each assembled instruction.  The index into the
-   list is the address of the instruction (e.g. 1 for first two bytes, 2 for the second two bytes, etc.).
  * **messages** - the set of possible messages defined for the target component.
  * **literals** - the set of the literal values that were defined in the original source code.
  * **constants** - the catalog of named constant values that were defined in the original source code.
+ * **bytecode** - the list of the two byte representation for each assembled instruction.  The index into the
+   list is the address of the instruction (e.g. 1 for first two bytes, 2 for the second two bytes, etc.).
  * **variables** - the catalog of named variable values that were defined in the original source code or
    by the compiler as temporary variables.
  * **handlers** - a stack of exception handler addresses that is traversed each time an exception is thrown.

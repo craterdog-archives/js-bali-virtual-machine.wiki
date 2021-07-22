@@ -8,7 +8,8 @@ onto the component stack.  The source of the component depends on the specified 
  * [CONTRACT](#LOAD-CONTRACT-name)
  * [MESSAGE](#LOAD-MESSAGE-bag)
 
-The operand contains an index value in the range `1..2047`.
+The operand contains an index value in the range `1..2047` of the variable that specifies the
+source of the component.
 
 #### LOAD VARIABLE variable
 The `LOAD` instruction with a `VARIABLE` modifier loads, onto the component stack, the
@@ -31,7 +32,7 @@ The `LOAD` instruction with a `DOCUMENT` modifier loads, onto the component stac
 document whose citation is saved in the variable identified by the citation operand.
 The bytecode for this instruction has the form:
 ```
-  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation
+  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation to the document
 ```
 
 #### Example Context Before Execution
@@ -47,7 +48,7 @@ The `LOAD` instruction with a `CONTRACT` modifier loads, onto the component stac
 contract whose name is saved in the variable identified by the name operand.  The bytecode
 for this instruction has the form:
 ```
-  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name
+  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the contract
 ```
 
 #### Example Context Before Execution
@@ -63,7 +64,7 @@ The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack
 randomly chosen from the message bag whose name is saved in the variable identified by the
 bag operand.  The bytecode for this instruction has the form:
 ```
-  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the bag
+  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the bag
 ```
 
 #### Example Context Before Execution

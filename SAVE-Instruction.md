@@ -1,15 +1,23 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
-### SAVE
-This instruction causes the component that is on top of the component stack to be saved in
-the location defined by the modifier and operand.
+### The SAVE Instruction
+The `SAVE` instruction causes the component that is on top of the component stack to be
+saved in the cloud environment.  The destination of the component depends on the specified
+modifier:
+ * [VARIABLE](#SAVE-VARIABLE-variable)
+ * [DOCUMENT](#SAVE-DOCUMENT-citation)
+ * [CONTRACT](#SAVE-CONTRACT-name)
+ * [MESSAGE](#SAVE-MESSAGE-bag)
 
-#### SAVE VARIABLE symbol
+The operand contains an index value in the range `1..2047` of the variable that specifies the
+destination of the component.
+
+#### SAVE VARIABLE variable
 The `SAVE` instruction with a `VARIABLE` modifier removes the component that is currently
-on top of the component stack and saves it in the variable identified by the symbol operand.
+on top of the component stack and saves it in the variable identified by the variable operand.
 The bytecode for this instruction has the form:
 ```
-  [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the component
 ```
 
 #### Example Context Before Execution
@@ -20,13 +28,13 @@ The bytecode for this instruction has the form:
 
 ![SAVE VARIABLE - After](docs/images/SAVE-VARIABLE-After.jpg)
 
-#### SAVE DOCUMENT symbol
+#### SAVE DOCUMENT citation
 The `SAVE` instruction with a `DOCUMENT` modifier removes the component that is currently
 on top of the component stack and saves it in the document repository as a document whose
-name or citation is saved in the variable identified by the symbol operand.  The bytecode
+citation is saved in the variable identified by the citation operand.  The bytecode
 for this instruction has the form:
 ```
-  [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation to the document
 ```
 
 #### Example Context Before Execution
@@ -37,13 +45,13 @@ for this instruction has the form:
 
 ![SAVE DOCUMENT - After](docs/images/SAVE-DOCUMENT-After.jpg)
 
-#### SAVE CONTRACT symbol
+#### SAVE CONTRACT name
 The `SAVE` instruction with a `CONTRACT` modifier removes the component that is currently
 on top of the component stack and saves it in the document repository as a contract whose
-name is saved in the variable identified by the symbol operand.  The bytecode for this
+name is saved in the variable identified by the name operand.  The bytecode for this
 instruction has the form:
 ```
-  [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the contract
 ```
 
 #### Example Context Before Execution
@@ -54,12 +62,12 @@ instruction has the form:
 
 ![SAVE CONTRACT - After](docs/images/SAVE-CONTRACT-After.jpg)
 
-#### SAVE MESSAGE symbol
+#### SAVE MESSAGE bag
 The `SAVE` instruction with a `MESSAGE` modifier removes the message that is currently
 on top of the component stack and adds it to the message bag whose name is saved in the
-variable identified by the symbol operand.  The bytecode for this instruction has the form:
+variable identified by the bag operand.  The bytecode for this instruction has the form:
 ```
-  [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+  [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the bag
 ```
 
 #### Example Context Before Execution

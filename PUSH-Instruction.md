@@ -14,7 +14,7 @@ index value in the range `1..2047`.
 
 ### PUSH HANDLER label
 The `PUSH` instruction with a `HANDLER` modifier pushes the exception handler at the address of
-the label operand onto the exception handler stack.  The bytecode for this instruction has
+the _label_ operand onto the exception handler stack.  The bytecode for this instruction has
 the form:
 ```
   [00100aaa][aaaaaaaa] where aaaaaaaaaaa is the exception handler address of the label
@@ -29,7 +29,7 @@ the form:
 ![PUSH HANDLER - After](docs/images/PUSH-HANDLER-After.jpg)
 
 ### PUSH LITERAL literal
-The `PUSH` instruction with a `LITERAL` modifier pushes the literal operand onto the
+The `PUSH` instruction with a `LITERAL` modifier pushes the _literal_ operand onto the
 component stack.  The bytecode for this instruction has the form:
 ```
   [00101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the literal value
@@ -43,8 +43,8 @@ component stack.  The bytecode for this instruction has the form:
 
 ![PUSH LITERAL - After](docs/images/PUSH-LITERAL-After.jpg)
 
-### PUSH CONSTANT symbol
-The `PUSH` instruction with a `CONSTANT` modifier pushes the value of the constant
+### PUSH CONSTANT constant
+The `PUSH` instruction with a `CONSTANT` modifier pushes the value of the _constant_
 operand onto the component stack.  The bytecode for this instruction has the form:
 ```
   [00110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the constant value
@@ -58,8 +58,8 @@ operand onto the component stack.  The bytecode for this instruction has the for
 
 ![PUSH CONSTANT - After](docs/images/PUSH-CONSTANT-After.jpg)
 
-### PUSH ARGUMENT symbol
-The `PUSH` instruction with an `ARGUMENT` modifier pushes the argument value of the argument
+### PUSH ARGUMENT argument
+The `PUSH` instruction with an `ARGUMENT` modifier pushes the argument value of the _argument_
 operand onto the component stack.  The bytecode for this instruction has the form:
 ```
   [00111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the argument value

@@ -13,7 +13,7 @@ location of the component.
 
 #### DROP VARIABLE variable
 The `DROP` instruction with a `VARIABLE` modifier drops the value currently saved in the
-variable identified by the variable operand and replaces it with the value `none`.  The bytecode
+variable identified by the _variable_ operand and replaces it with the value `none`.  The bytecode
 for this instruction has the form:
 ```
   [10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
@@ -29,7 +29,7 @@ for this instruction has the form:
 
 #### DROP DOCUMENT citation
 The `DROP` instruction with a `DOCUMENT` modifier drops from the repository the document
-whose citation is saved in the variable identified by the citation operand.  The bytecode
+whose citation is saved in the variable identified by the _citation_ operand.  The bytecode
 for this instruction has the form:
 ```
   [10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
@@ -45,7 +45,7 @@ for this instruction has the form:
 
 #### DROP CONTRACT name
 The `DROP` instruction with a `CONTRACT` modifier drops from the repository the contract
-whose name is saved in the variable identified by the name operand.  The bytecode for this
+whose name is saved in the variable identified by the _name_ operand.  The bytecode for this
 instruction has the form:
 ```
   [10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
@@ -61,7 +61,7 @@ instruction has the form:
 
 #### DROP MESSAGE bag
 The `DROP` instruction with a `MESSAGE` modifier drops from its message bag the message
-that is saved in the variable identified by the bag operand.  The bytecode for this
+that is saved in the variable identified by the _bag_ operand.  The bytecode for this
 instruction has the form:
 ```
   [10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable

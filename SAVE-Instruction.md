@@ -14,7 +14,7 @@ destination of the component.
 
 #### SAVE VARIABLE variable
 The `SAVE` instruction with a `VARIABLE` modifier removes the component that is currently
-on top of the component stack and saves it in the variable identified by the variable operand.
+on top of the component stack and saves it in the variable identified by the _variable_ operand.
 The bytecode for this instruction has the form:
 ```
   [10000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the component
@@ -31,7 +31,7 @@ The bytecode for this instruction has the form:
 #### SAVE DOCUMENT citation
 The `SAVE` instruction with a `DOCUMENT` modifier removes the component that is currently
 on top of the component stack and saves it in the document repository as a document whose
-citation is saved in the variable identified by the citation operand.  The bytecode
+citation is saved in the variable identified by the _citation_ operand.  The bytecode
 for this instruction has the form:
 ```
   [10001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation to the document
@@ -48,7 +48,7 @@ for this instruction has the form:
 #### SAVE CONTRACT name
 The `SAVE` instruction with a `CONTRACT` modifier removes the component that is currently
 on top of the component stack and saves it in the document repository as a contract whose
-name is saved in the variable identified by the name operand.  The bytecode for this
+name is saved in the variable identified by the _name_ operand.  The bytecode for this
 instruction has the form:
 ```
   [10010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the contract
@@ -65,7 +65,7 @@ instruction has the form:
 #### SAVE MESSAGE bag
 The `SAVE` instruction with a `MESSAGE` modifier removes the message that is currently
 on top of the component stack and adds it to the message bag whose name is saved in the
-variable identified by the bag operand.  The bytecode for this instruction has the form:
+variable identified by the _bag_ operand.  The bytecode for this instruction has the form:
 ```
   [10011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the bag
 ```

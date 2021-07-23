@@ -30,7 +30,7 @@ bytecode for this instruction has the form:
 
 ### JUMP TO label
 The `JUMP` instruction with no modifier performs an unconditional jump to the address at the
-label operand. The bytecode for this instruction has the form:
+_label_ operand. The bytecode for this instruction has the form:
 ```
   [00000aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
 ```
@@ -45,7 +45,7 @@ label operand. The bytecode for this instruction has the form:
 
 ### JUMP TO label ON EMPTY
 The `JUMP` instruction with an `ON EMPTY` modifier performs the jump to the address at the
-label operand if the component stack is empty.
+_label_ operand if the component stack is empty.
 The bytecode for this instruction has the form:
 ```
   [00010aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
@@ -61,7 +61,7 @@ The bytecode for this instruction has the form:
 
 ### JUMP TO label ON NONE
 The `JUMP` instruction with an `ON NONE` modifier performs the jump to the address at the
-label operand if the component on top of the component stack is `none`.
+_label_ operand if the component on top of the component stack is `none`.
 The bytecode for this instruction has the form:
 ```
   [00001aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
@@ -77,7 +77,7 @@ The bytecode for this instruction has the form:
 
 ### JUMP TO label ON FALSE
 The `JUMP` instruction with an `ON FALSE` modifier performs the jump to the address at the
-label operand if the `toBoolean()` method for the component on top of the component stack
+_label_ operand if the `toBoolean()` method for the component on top of the component stack
 evaluates to `false`.  The bytecode for this instruction has the form:
 ```
   [00011aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label

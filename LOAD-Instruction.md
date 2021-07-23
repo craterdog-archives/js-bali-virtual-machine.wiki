@@ -13,7 +13,7 @@ source of the component.
 
 #### LOAD VARIABLE variable
 The `LOAD` instruction with a `VARIABLE` modifier loads, onto the component stack, the
-value that is currently saved in the variable identified by the variable operand.  The
+value that is currently saved in the variable identified by the _variable_ operand.  The
 bytecode for this instruction has the form:
 ```
   [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the component
@@ -29,7 +29,7 @@ bytecode for this instruction has the form:
 
 #### LOAD DOCUMENT citation
 The `LOAD` instruction with a `DOCUMENT` modifier loads, onto the component stack, the
-document whose citation is saved in the variable identified by the citation operand.
+document whose citation is saved in the variable identified by the _citation_ operand.
 The bytecode for this instruction has the form:
 ```
   [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation to the document
@@ -45,7 +45,7 @@ The bytecode for this instruction has the form:
 
 #### LOAD CONTRACT name
 The `LOAD` instruction with a `CONTRACT` modifier loads, onto the component stack, the
-contract whose name is saved in the variable identified by the name operand.  The bytecode
+contract whose name is saved in the variable identified by the _name_ operand.  The bytecode
 for this instruction has the form:
 ```
   [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the contract
@@ -62,7 +62,7 @@ for this instruction has the form:
 #### LOAD MESSAGE bag
 The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack, a message
 randomly chosen from the message bag whose name is saved in the variable identified by the
-bag operand.  The bytecode for this instruction has the form:
+_bag_ operand.  The bytecode for this instruction has the form:
 ```
   [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the bag
 ```

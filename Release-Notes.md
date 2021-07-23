@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.6.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.6.0)
+ * Updated the package dependency on bali-type-compiler to v2.7.0.
+
 ### [Version 2.5.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.5.0)
  * Fixed the call to handle a processor exception so that it now calls the `PULL EXCEPTION` instruction
    instead of the old `HANDLE EXCEPTION` instruction which no longer exists.

@@ -29,8 +29,8 @@ jump:
         'NEXT' 'INSTRUCTION' |
         LABEL (
             'ON' (
+                'EMPTY' |
                 'NONE' |
-                'TRUE' |
                 'FALSE' {}
             )
         )?

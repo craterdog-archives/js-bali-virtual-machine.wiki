@@ -5,8 +5,8 @@ The `JUMP` instruction tells the processor to update the current address to poin
 bytecode instruction.  The resulting address depends on one of the following modifiers:
  * [TO NEXT INSTRUCTION](#JUMP-TO-NEXT-INSTRUCTION)
  * [TO label](#JUMP-TO-label)
+ * [TO label ON EMPTY](#JUMP-TO-label-ON-EMPTY)
  * [TO label ON NONE](#JUMP-TO-label-ON-NONE)
- * [TO label ON TRUE](#JUMP-TO-label-ON-TRUE)
  * [TO label ON FALSE](#JUMP-TO-label-ON-FALSE)
 
 The operand contains the target address for the JUMP instruction in the range `0x001..0x7FF`,
@@ -43,6 +43,22 @@ label operand. The bytecode for this instruction has the form:
 
 ![JUMP TO LABEL - After](docs/images/JUMP-TO-LABEL-After.jpg)
 
+### JUMP TO label ON EMPTY
+The `JUMP` instruction with an `ON EMPTY` modifier performs the jump to the address at the
+label operand if the component stack is empty.
+The bytecode for this instruction has the form:
+```
+  [00010aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+```
+
+#### Example Context Before Execution
+
+![JUMP ON EMPTY - Before](docs/images/JUMP-ON-EMPTY-Before.jpg)
+
+#### Example Context After Execution
+
+![JUMP ON EMPTY - After](docs/images/JUMP-ON-EMPTY-After.jpg)
+
 ### JUMP TO label ON NONE
 The `JUMP` instruction with an `ON NONE` modifier performs the jump to the address at the
 label operand if the component on top of the component stack is `none`.
@@ -59,26 +75,10 @@ The bytecode for this instruction has the form:
 
 ![JUMP ON NONE - After](docs/images/JUMP-ON-NONE-After.jpg)
 
-### JUMP TO label ON TRUE
-The `JUMP` instruction with an `ON TRUE` modifier performs the jump to the address at the
-label operand if the component on top of the component stack is `true`.
-The bytecode for this instruction has the form:
-```
-  [00010aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
-```
-
-#### Example Context Before Execution
-
-![JUMP ON TRUE - Before](docs/images/JUMP-ON-TRUE-Before.jpg)
-
-#### Example Context After Execution
-
-![JUMP ON TRUE - After](docs/images/JUMP-ON-TRUE-After.jpg)
-
 ### JUMP TO label ON FALSE
 The `JUMP` instruction with an `ON FALSE` modifier performs the jump to the address at the
-label operand if the component on top of the component stack is `false`.
-The bytecode for this instruction has the form:
+label operand if the `toBoolean()` method for the component on top of the component stack
+evaluates to `false`.  The bytecode for this instruction has the form:
 ```
   [00011aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
 ```

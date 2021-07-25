@@ -63,7 +63,7 @@ The bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-if (task.components.isEmpty()) {
+if task.components.isEmpty() then {
     context.address = operand
 } else {
     context.address = context.address + 1
@@ -89,7 +89,7 @@ The bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 condition = task.components.pop()
-if (condition = none)) {
+if condition = none then {
     context.address = operand
 } else {
     context.address = context.address + 1
@@ -115,7 +115,7 @@ evaluates to `false`.  The bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 condition = task.components.pop()
-if (condition = false)) {
+if condition = false then {
     context.address = operand
 } else {
     context.address = context.address + 1

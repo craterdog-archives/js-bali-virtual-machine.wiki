@@ -94,7 +94,7 @@ The following pseudo-code defines this instruction:
 ```
 bag = context.variables.get(operand)
 message = repository.retrieveMessage(bag)
-if (message) {
+if message then {
     -- the bag contained a message
     task.components.push(message)
     context.address = context.address + 1

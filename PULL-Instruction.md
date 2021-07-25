@@ -63,7 +63,7 @@ bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-if (task.contexts.isNotEmpty()) {
+if task.contexts.isNotEmpty() then {
     -- pass result on top of the stack to calling context
     task.context = task.contexts.pop()
 } else {
@@ -95,21 +95,19 @@ instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-while (context) {
-    if (context.handlers.isNotEmpty()) {
+while context do {
+    if context.handlers.isNotEmpty() then {
         -- try the each handler for this context
         context.address = context.handlers.pop()
         break loop
+    } else if task.contexts.isNotEmpty() then {
+        -- try the handlers for the calling context
+        task.context = task.contexts.pop()
     } else {
-        if (task.contexts.isNotEmpty()) {
-            -- try the handlers for the calling context
-            task.context = task.contexts.pop()
-        } else {
-            -- no more handlers to try, unhandled exception
-            task.exception = task.components.pop()
-            task.status = $abandoned
-            break loop
-        }
+        -- no more handlers to try, unhandled exception
+        task.exception = task.components.pop()
+        task.status = $abandoned
+        break loop
     }
 }
 ```

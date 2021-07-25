@@ -95,11 +95,11 @@ The following pseudo-code defines this instruction:
 bag = context.variables.get(operand)
 message = repository.retrieveMessage(bag)
 if (message) {
-    // the bag contained a message
+    -- the bag contained a message
     task.components.push(message)
     context.address = context.address + 1
 } else {
-    // the bag was empty, need to retry this instruction again later
+    -- the bag was empty, need to retry this instruction again later
     repository.postMessage('/bali/vm/tasks/v1', task)
     task.status = $paused
 }

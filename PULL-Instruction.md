@@ -20,7 +20,7 @@ on the handler stack off and discards it.  The bytecode for this instruction has
 
 The following pseudo-code defines this instruction:
 ```
-context.handlers.pop()  // discard the top handler address
+context.handlers.pop()  -- discard the top handler address
 context.address = context.address + 1
 ```
 
@@ -64,10 +64,10 @@ bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 if (task.contexts.isNotEmpty()) {
-    // pass result on top of the stack to calling context
+    -- pass result on top of the stack to calling context
     task.context = task.contexts.pop()
 } else {
-    // the task is done return the result
+    -- the task is done return the result
     task.result = task.components.pop()
     task.status = $completed
 }
@@ -97,15 +97,15 @@ The following pseudo-code defines this instruction:
 ```
 while (context) {
     if (context.handlers.isNotEmpty()) {
-        // try the each handler for this context
+        -- try the each handler for this context
         context.address = context.handlers.pop()
         break loop
     } else {
         if (task.contexts.isNotEmpty()) {
-            // try the handlers for the calling context
+            -- try the handlers for the calling context
             task.context = task.contexts.pop()
         } else {
-            // no more handlers to try, unhandled exception
+            -- no more handlers to try, unhandled exception
             task.exception = task.components.pop()
             task.status = $abandoned
             break loop

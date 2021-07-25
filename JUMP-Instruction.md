@@ -17,7 +17,12 @@ This is a degenerate version of the `JUMP` instruction. It simply moves on to th
 instruction. It is used when multiple labels would need to refer to the same address. The
 bytecode for this instruction has the form:
 ```
-  [00000000][00000000] note: 00000000000 is not a legal address
+[00000000][00000000] note: 00000000000 is not a legal address
+```
+
+The following pseudo-code defines this instruction:
+```
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -32,7 +37,12 @@ bytecode for this instruction has the form:
 The `JUMP` instruction with no modifier performs an unconditional jump to the address at the
 _label_ operand. The bytecode for this instruction has the form:
 ```
-  [00000aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+[00000aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+```
+
+The following pseudo-code defines this instruction:
+```
+context.address = operand
 ```
 
 #### Example Context Before Execution
@@ -48,7 +58,16 @@ The `JUMP` instruction with an `ON EMPTY` modifier performs the jump to the addr
 _label_ operand if the component stack is empty.
 The bytecode for this instruction has the form:
 ```
-  [00010aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+[00010aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+```
+
+The following pseudo-code defines this instruction:
+```
+if (task.components.isEmpty()) {
+    context.address = operand
+} else {
+    context.address = context.address + 1
+}
 ```
 
 #### Example Context Before Execution
@@ -64,7 +83,17 @@ The `JUMP` instruction with an `ON NONE` modifier performs the jump to the addre
 _label_ operand if the component on top of the component stack is `none`.
 The bytecode for this instruction has the form:
 ```
-  [00001aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+[00001aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+```
+
+The following pseudo-code defines this instruction:
+```
+condition = task.components.pop()
+if (condition = none)) {
+    context.address = operand
+} else {
+    context.address = context.address + 1
+}
 ```
 
 #### Example Context Before Execution
@@ -80,7 +109,17 @@ The `JUMP` instruction with an `ON FALSE` modifier performs the jump to the addr
 _label_ operand if the `toBoolean()` method for the component on top of the component stack
 evaluates to `false`.  The bytecode for this instruction has the form:
 ```
-  [00011aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+[00011aaa][aaaaaaaa] where aaaaaaaaaaa is the address of the label
+```
+
+The following pseudo-code defines this instruction:
+```
+condition = task.components.pop()
+if (condition = false)) {
+    context.address = operand
+} else {
+    context.address = context.address + 1
+}
 ```
 
 #### Example Context Before Execution

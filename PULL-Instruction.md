@@ -15,7 +15,13 @@ An operand is never specified for this instruction.
 The `PULL` instruction with a `HANDLER` modifier pulls the handler address that is currently
 on the handler stack off and discards it.  The bytecode for this instruction has the form:
 ```
-  [01000000][00000000]
+[01000000][00000000]
+```
+
+The following pseudo-code defines this instruction:
+```
+context.handlers.pop()  // discard the top handler address
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -30,7 +36,13 @@ on the handler stack off and discards it.  The bytecode for this instruction has
 The `PULL` instruction with a `COMPONENT` modifier pulls the component that is currently on
 the component stack off and discards it.  The bytecode for this instruction has the form:
 ```
-  [01001000][00000000]
+[01001000][00000000]
+```
+
+The following pseudo-code defines this instruction:
+```
+task.components.pop()
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -46,7 +58,19 @@ The `PULL` instruction with a `RESULT` modifier pulls the component that is curr
 the component stack off and passed it as the result of the calling execution context.  The
 bytecode for this instruction has the form:
 ```
-  [01010000][00000000]
+[01010000][00000000]
+```
+
+The following pseudo-code defines this instruction:
+```
+if (task.contexts.isNotEmpty()) {
+    // pass result on top of the stack to calling context
+    task.context = task.contexts.pop()
+} else {
+    // the task is done return the result
+    task.result = task.components.pop()
+    task.status = $completed
+}
 ```
 
 #### Example Context Before Execution
@@ -66,7 +90,28 @@ used.  If there are no more contexts, the exception that is on top of the compon
 stack is returned as an unhandled exception.  The bytecode for this
 instruction has the form:
 ```
-  [01011000][00000000]
+[01011000][00000000]
+```
+
+The following pseudo-code defines this instruction:
+```
+while (context) {
+    if (context.handlers.isNotEmpty()) {
+        // try the each handler for this context
+        context.address = context.handlers.pop()
+        break loop
+    } else {
+        if (task.contexts.isNotEmpty()) {
+            // try the handlers for the calling context
+            task.context = task.contexts.pop()
+        } else {
+            // no more handlers to try, unhandled exception
+            task.exception = task.components.pop()
+            task.status = $abandoned
+            break loop
+        }
+    }
+}
 ```
 
 #### Example Context Before Execution

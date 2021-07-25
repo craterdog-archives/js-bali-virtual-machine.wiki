@@ -20,7 +20,16 @@ The `SEND` instruction with the `TO COMPONENT` modifier sends the message identi
 the _message_ operand to the component that is currently on top of the component stack.
 The bytecode for this instruction has the form:
 ```
-  [11100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+[11100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+```
+
+The following pseudo-code defines this instruction:
+```
+component = task.components.pop()
+message = context.messages.get(operand)
+context.address = context.address + 1
+task.contexts.push(context)
+context = Context(component, message)
 ```
 
 #### Example Context Before Execution
@@ -37,7 +46,17 @@ identified by the _message_ operand to the component that is currently on top of
 passing the list of arguments that is the next component on the component stack.
 The bytecode for this instruction has the form:
 ```
-  [11101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+[11101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+```
+
+The following pseudo-code defines this instruction:
+```
+arguments = task.components.pop()
+component = task.components.pop()
+message = context.messages.get(operand)
+context.address = context.address + 1
+task.contexts.push(context)
+context = Context(component, message, arguments)
 ```
 
 #### Example Context Before Execution
@@ -54,7 +73,21 @@ the _message_ operand to the commited document that is named by the component th
 currently on top of the component stack.  The message will be processed by a different
 virtual processor.  The bytecode for this instruction has the form:
 ```
-  [11110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+[11110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+```
+
+The following pseudo-code defines this instruction:
+```
+target = task.components.pop()
+message = context.messages.get(operand)
+task.contexts.push(context)
+document = await repository.retrieveDocument(target)
+task.tokens = task.tokens / 2
+child = Task(task.account, task.tokens)
+child.contexts.push(Context(document, message))
+repository.postMessage('/bali/vm/tasks/v1', child)
+task.components.push(child.tag)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -72,7 +105,22 @@ that is currently on top of the component passing the list of arguments that is 
 component on the component stack.  The message will be processed by a different virtual
 processor.  The bytecode for this instruction has the form:
 ```
-  [11111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+[11111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the message to be sent
+```
+
+The following pseudo-code defines this instruction:
+```
+arguments = task.components.pop()
+target = task.components.pop()
+message = context.messages.get(operand)
+task.contexts.push(context)
+document = await repository.retrieveDocument(target)
+task.tokens = task.tokens / 2
+child = Task(task.account, task.tokens)
+child.contexts.push(Context(document, message, arguments))
+repository.postMessage('/bali/vm/tasks/v1', child)
+task.components.push(child.tag)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution

@@ -16,7 +16,14 @@ The `LOAD` instruction with a `VARIABLE` modifier loads, onto the component stac
 value that is currently saved in the variable identified by the _variable_ operand.  The
 bytecode for this instruction has the form:
 ```
-  [01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the component
+[01100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the component
+```
+
+The following pseudo-code defines this instruction:
+```
+variable = context.variables.get(operand)
+task.components.push(variable)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -32,7 +39,15 @@ The `LOAD` instruction with a `DOCUMENT` modifier loads, onto the component stac
 document whose citation is saved in the variable identified by the _citation_ operand.
 The bytecode for this instruction has the form:
 ```
-  [01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation to the document
+[01101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the citation to the document
+```
+
+The following pseudo-code defines this instruction:
+```
+citation = context.variables.get(operand)
+document = repository.retrieveDocument(citation)
+task.components.push(document)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -48,7 +63,15 @@ The `LOAD` instruction with a `CONTRACT` modifier loads, onto the component stac
 contract whose name is saved in the variable identified by the _name_ operand.  The bytecode
 for this instruction has the form:
 ```
-  [01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the contract
+[01110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the contract
+```
+
+The following pseudo-code defines this instruction:
+```
+name = context.variables.get(operand)
+contract = repository.retrieveContract(name)
+task.components.push(contract)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -64,7 +87,22 @@ The `LOAD` instruction with a `MESSAGE` modifier loads, onto the component stack
 randomly chosen from the message bag whose name is saved in the variable identified by the
 _bag_ operand.  The bytecode for this instruction has the form:
 ```
-  [01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the bag
+[01111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable containing the name of the bag
+```
+
+The following pseudo-code defines this instruction:
+```
+bag = context.variables.get(operand)
+message = repository.retrieveMessage(bag)
+if (message) {
+    // the bag contained a message
+    task.components.push(message)
+    context.address = context.address + 1
+} else {
+    // the bag was empty, need to retry this instruction again later
+    repository.postMessage('/bali/vm/tasks/v1', task)
+    task.status = $paused
+}
 ```
 
 #### Example Context Before Execution

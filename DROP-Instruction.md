@@ -16,7 +16,13 @@ The `DROP` instruction with a `VARIABLE` modifier drops the value currently save
 variable identified by the _variable_ operand and replaces it with the value `none`.  The bytecode
 for this instruction has the form:
 ```
-  [10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+[10100xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+```
+
+The following pseudo-code defines this instruction:
+```
+context.variables.set(operand, none)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -32,7 +38,14 @@ The `DROP` instruction with a `DOCUMENT` modifier drops from the repository the 
 whose citation is saved in the variable identified by the _citation_ operand.  The bytecode
 for this instruction has the form:
 ```
-  [10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+[10101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+```
+
+The following pseudo-code defines this instruction:
+```
+citation = context.variables.get(operand)
+repository.discardDocument(citation)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -48,7 +61,14 @@ The `DROP` instruction with a `CONTRACT` modifier drops from the repository the 
 whose name is saved in the variable identified by the _name_ operand.  The bytecode for this
 instruction has the form:
 ```
-  [10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+[10110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+```
+
+The following pseudo-code defines this instruction:
+```
+name = context.variables.get(operand)
+repository.deleteContract(name)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -64,7 +84,14 @@ The `DROP` instruction with a `MESSAGE` modifier drops from its message bag the 
 that is saved in the variable identified by the _bag_ operand.  The bytecode for this
 instruction has the form:
 ```
-  [10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+[10111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the variable
+```
+
+The following pseudo-code defines this instruction:
+```
+message = context.variables.get(operand)
+repository.acceptMessage(message)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution

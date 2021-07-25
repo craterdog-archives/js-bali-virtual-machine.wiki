@@ -18,7 +18,14 @@ The `CALL` instruction without a modifier calls the intrinsic function identifie
 the _function_ operand. The result of the function is placed on top of the component stack.
 The bytecode for this instruction has the form:
 ```
-  [11000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+[11000xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+```
+
+The following pseudo-code defines this instruction:
+```
+result = intrinsics.invoke(operand)
+task.components.push(result)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -35,7 +42,15 @@ identified by the _function_ operand passing the top component on the component 
 argument to the function. The result of the function replaces the argument on top of the
 component stack.  The bytecode for this instruction has the form:
 ```
-  [11001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+[11001xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+```
+
+The following pseudo-code defines this instruction:
+```
+argument = task.components.pop()
+result = intrinsics.invoke(operand, argument)
+task.components.push(result)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -52,7 +67,16 @@ identified by the _function_ operand passing the top two components on the compo
 arguments to the function. The result of the function replaces the arguments on top of the
 component stack.  The bytecode for this instruction has the form:
 ```
-  [11010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+[11010xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+```
+
+The following pseudo-code defines this instruction:
+```
+argument2 = task.components.pop()
+argument1 = task.components.pop()
+result = intrinsics.invoke(operand, argument1, argument2)
+task.components.push(result)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -69,7 +93,17 @@ identified by the _function_ operand passing the top three components on the com
 the arguments to the function. The result of the function replaces the arguments on top of
 the component stack.  The bytecode for this instruction has the form:
 ```
-  [11011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+[11011xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the intrinsic function to be called
+```
+
+The following pseudo-code defines this instruction:
+```
+argument3 = task.components.pop()
+argument2 = task.components.pop()
+argument1 = task.components.pop()
+result = intrinsics.invoke(operand, argument1, argument2, argument3)
+task.components.push(result)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution

@@ -17,7 +17,13 @@ The `PUSH` instruction with a `HANDLER` modifier pushes the exception handler at
 the _label_ operand onto the exception handler stack.  The bytecode for this instruction has
 the form:
 ```
-  [00100aaa][aaaaaaaa] where aaaaaaaaaaa is the exception handler address of the label
+[00100aaa][aaaaaaaa] where aaaaaaaaaaa is the exception handler address of the label
+```
+
+The following pseudo-code defines this instruction:
+```
+context.handlers.push(operand)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -32,7 +38,14 @@ the form:
 The `PUSH` instruction with a `LITERAL` modifier pushes the _literal_ operand onto the
 component stack.  The bytecode for this instruction has the form:
 ```
-  [00101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the literal value
+[00101xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the literal value
+```
+
+The following pseudo-code defines this instruction:
+```
+literal = context.literals.get(operand)
+task.components.push(literal)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -47,7 +60,14 @@ component stack.  The bytecode for this instruction has the form:
 The `PUSH` instruction with a `CONSTANT` modifier pushes the value of the _constant_
 operand onto the component stack.  The bytecode for this instruction has the form:
 ```
-  [00110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the constant value
+[00110xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the constant value
+```
+
+The following pseudo-code defines this instruction:
+```
+constant = context.constants.get(operand)
+task.components.push(constant)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution
@@ -62,7 +82,14 @@ operand onto the component stack.  The bytecode for this instruction has the for
 The `PUSH` instruction with an `ARGUMENT` modifier pushes the argument value of the _argument_
 operand onto the component stack.  The bytecode for this instruction has the form:
 ```
-  [00111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the argument value
+[00111xxx][xxxxxxxx] where xxxxxxxxxxx is the index of the argument value
+```
+
+The following pseudo-code defines this instruction:
+```
+argument = context.arguments.get(operand)
+task.components.push(argument)
+context.address = context.address + 1
 ```
 
 #### Example Context Before Execution

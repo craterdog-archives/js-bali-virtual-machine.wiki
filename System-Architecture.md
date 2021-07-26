@@ -45,7 +45,7 @@ The pseudo-code for continuous processing is defined as:
 while task.state = $active AND context.address > 0 do {
     processor.instructions.execute(context.instruction) handle $exception with {
         task.components.push(exception)
-        processor.instructions.execute(pullException)
+        processor.instructions.execute(22528)  -- PULL EXCEPTION
     }
 }
 event = [

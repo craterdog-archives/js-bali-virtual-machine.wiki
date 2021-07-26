@@ -3,7 +3,7 @@
 ### Musings
 
 ![Soldier](docs/images/Soldier.jpg)
-> "Eight kinds of soldiers marching in a line, when they work together everything's devine." —the craterdog
+> "Eight kinds of soldier marching in a line, when they work together everything's devine." —the craterdog
 
 ### The Instruction Set
 The Bali Virtual Machine™ was designed to be as simple as possible while still providing

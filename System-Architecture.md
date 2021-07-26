@@ -61,7 +61,7 @@ The pseudo-code for single-step processing is defined as:
 if task.state = $active AND context.address > 0 then {
     processor.instructions.execute(context.instruction) handle $exception with {
         task.components.push(exception)
-        processor.instructions.execute(pullException)
+        processor.instructions.execute(22528)  -- PULL EXCEPTION
     }
     return true  -- an instruction was executed
 }

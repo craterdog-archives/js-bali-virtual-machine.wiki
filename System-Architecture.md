@@ -31,9 +31,44 @@ Each processor operates on a single task at a time.
 
 ![Processor](docs/images/Processor.jpg)
 
-A task maintains the set of attributes that capture the current processing state for the task. This state
-can be stored in a document and placed in a task bag when there is no processor currently processing it.  A
-task consists of the following attributes.
+The processor can be run in two different modes: _continuous_ mode which attempts to execute the entire task;
+or _single-step_ mode which pauses between each instruction to allow debugging.
+
+The pseudo-code for continuous processing is defined as:
+```
+while task.state = $active AND context.address > 0 do {
+    processor.instructions.execute(context.instruction) handle $exception matching any with {
+        task.components.push(exception)
+        processor.instructions.execute(pullException)
+    }
+}
+event = [
+    $tag: task.tag
+    $type: task.state
+    $task: task
+]
+repository.postMessage('/bali/vm/events/v1', event)
+```
+
+The pseudo-code for single-step processing is defined as:
+```
+if task.state = $active AND context.address > 0 then {
+    processor.instructions.execute(context.instruction) handle $exception matching any with {
+        task.components.push(exception)
+        processor.instructions.execute(pullException)
+    }
+    return true  -- an instruction was executed
+}
+return false  -- an instruction was NOT executed
+```
+
+### Task
+A task maintains the set of attributes that capture the current processing state for the task.
+
+![Task](docs/images/Task.jpg)
+
+This state can be stored in a document and placed in a task bag when there is no processor currently
+processing it.  A task consists of the following attributes.
  * **task tag** - the unique identifier for the task being processed.
  * **task state** - the current state of the processing (`$active`, `$frozen`, `$paused`, `$completed`,
    `$abandoned`).

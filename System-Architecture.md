@@ -27,9 +27,15 @@ an unhandled exception is thrown by the task, the processor is given another tas
     _notify_ all interested parties of the event by posting notification messages to the message bag.
 
 ### Processor
-Each processor operates on a single task at a time.
+Each processor operates on a single task at a time and a single execution context within that task.
 
 ![Processor](docs/images/Processor.jpg)
+
+A processor consists of the following elements.
+ * **current task** - the current task assigned to the processor for processing.
+ * **current context** - the current execution context within the task.
+ * **instruction set** - the set of eight types of instructions that can be executed by the processor.
+ * **intrinsic functions** - the set of intrinsic stack-based functions that are available to the processor.
 
 The processor can be run in two different modes: _continuous_ mode which attempts to execute the entire task;
 or _single-step_ mode which pauses between each instruction to allow debugging.

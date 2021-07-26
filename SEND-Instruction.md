@@ -80,8 +80,7 @@ The following pseudo-code defines this instruction:
 ```
 target = task.components.pop()
 message = context.messages.get(operand)
-task.contexts.push(context)
-document = await repository.retrieveDocument(target)
+document = repository.retrieveDocument(target)
 task.tokens = task.tokens / 2
 child = Task(task.account, task.tokens)
 child.contexts.push(Context(document, message))
@@ -113,8 +112,7 @@ The following pseudo-code defines this instruction:
 arguments = task.components.pop()
 target = task.components.pop()
 message = context.messages.get(operand)
-task.contexts.push(context)
-document = await repository.retrieveDocument(target)
+document = repository.retrieveDocument(target)
 task.tokens = task.tokens / 2
 child = Task(task.account, task.tokens)
 child.contexts.push(Context(document, message, arguments))

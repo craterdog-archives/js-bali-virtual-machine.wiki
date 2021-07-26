@@ -26,7 +26,7 @@ The bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 component = task.components.pop()
-message = context.messages.get(operand)
+message = context.messages.get(context.operand)
 context.address = context.address + 1
 task.contexts.push(context)
 context = Context(component, message)
@@ -53,7 +53,7 @@ The following pseudo-code defines this instruction:
 ```
 arguments = task.components.pop()
 component = task.components.pop()
-message = context.messages.get(operand)
+message = context.messages.get(context.operand)
 context.address = context.address + 1
 task.contexts.push(context)
 context = Context(component, message, arguments)
@@ -79,7 +79,7 @@ virtual processor.  The bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 target = task.components.pop()
-message = context.messages.get(operand)
+message = context.messages.get(context.operand)
 document = repository.retrieveDocument(target)
 task.tokens = task.tokens / 2
 child = Task(task.account, task.tokens)
@@ -111,7 +111,7 @@ The following pseudo-code defines this instruction:
 ```
 arguments = task.components.pop()
 target = task.components.pop()
-message = context.messages.get(operand)
+message = context.messages.get(context.operand)
 document = repository.retrieveDocument(target)
 task.tokens = task.tokens / 2
 child = Task(task.account, task.tokens)

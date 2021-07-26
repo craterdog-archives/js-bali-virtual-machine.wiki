@@ -22,7 +22,7 @@ the form:
 
 The following pseudo-code defines this instruction:
 ```
-context.handlers.push(operand)
+context.handlers.push(context.operand)
 context.address = context.address + 1
 ```
 
@@ -43,7 +43,7 @@ component stack.  The bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-literal = context.literals.get(operand)
+literal = context.literals.get(context.operand)
 task.components.push(literal)
 context.address = context.address + 1
 ```
@@ -65,7 +65,7 @@ operand onto the component stack.  The bytecode for this instruction has the for
 
 The following pseudo-code defines this instruction:
 ```
-constant = context.constants.get(operand)
+constant = context.constants.get(context.operand)
 task.components.push(constant)
 context.address = context.address + 1
 ```
@@ -87,7 +87,7 @@ operand onto the component stack.  The bytecode for this instruction has the for
 
 The following pseudo-code defines this instruction:
 ```
-argument = context.arguments.get(operand)
+argument = context.arguments.get(context.operand)
 task.components.push(argument)
 context.address = context.address + 1
 ```

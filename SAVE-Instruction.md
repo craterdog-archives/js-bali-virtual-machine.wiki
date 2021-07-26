@@ -23,7 +23,7 @@ The bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 variable = task.components.pop()
-context.variables.set(operand, variable)
+context.variables.set(context.operand, variable)
 context.address = context.address + 1
 ```
 
@@ -48,7 +48,7 @@ The following pseudo-code defines this instruction:
 ```
 document = task.components.pop()
 citation = repository.saveDocument(document)
-context.variables.set(operand, citation)
+context.variables.set(context.operand, citation)
 context.address = context.address + 1
 ```
 
@@ -72,7 +72,7 @@ instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 document = task.components.pop()
-name = context.variables.get(operand)
+name = context.variables.get(context.operand)
 repository.commitDocument(name, document)
 context.address = context.address + 1
 ```
@@ -96,7 +96,7 @@ variable identified by the _bag_ operand.  The bytecode for this instruction has
 The following pseudo-code defines this instruction:
 ```
 message = task.components.pop()
-bag = context.variables.get(operand)
+bag = context.variables.get(context.operand)
 repository.postMessage(bag, message)
 context.address = context.address + 1
 ```

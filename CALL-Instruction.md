@@ -23,7 +23,7 @@ The bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-result = processor.intrinsics.call(operand)
+result = processor.intrinsics.call(context.operand)
 task.components.push(result)
 context.address = context.address + 1
 ```
@@ -48,7 +48,7 @@ component stack.  The bytecode for this instruction has the form:
 The following pseudo-code defines this instruction:
 ```
 argument = task.components.pop()
-result = processor.intrinsics.call(operand, argument)
+result = processor.intrinsics.call(context.operand, argument)
 task.components.push(result)
 context.address = context.address + 1
 ```
@@ -74,7 +74,7 @@ The following pseudo-code defines this instruction:
 ```
 argument2 = task.components.pop()
 argument1 = task.components.pop()
-result = processor.intrinsics.call(operand, argument1, argument2)
+result = processor.intrinsics.call(context.operand, argument1, argument2)
 task.components.push(result)
 context.address = context.address + 1
 ```
@@ -101,7 +101,7 @@ The following pseudo-code defines this instruction:
 argument3 = task.components.pop()
 argument2 = task.components.pop()
 argument1 = task.components.pop()
-result = processor.intrinsics.call(operand, argument1, argument2, argument3)
+result = processor.intrinsics.call(context.operand, argument1, argument2, argument3)
 task.components.push(result)
 context.address = context.address + 1
 ```

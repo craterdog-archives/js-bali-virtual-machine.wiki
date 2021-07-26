@@ -21,7 +21,7 @@ for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-context.variables.set(operand, none)
+context.variables.set(context.operand, none)
 context.address = context.address + 1
 ```
 
@@ -43,7 +43,7 @@ for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-citation = context.variables.get(operand)
+citation = context.variables.get(context.operand)
 repository.discardDocument(citation)
 context.address = context.address + 1
 ```
@@ -66,7 +66,7 @@ instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-name = context.variables.get(operand)
+name = context.variables.get(context.operand)
 repository.deleteContract(name)
 context.address = context.address + 1
 ```
@@ -89,7 +89,7 @@ instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-message = context.variables.get(operand)
+message = context.variables.get(context.operand)
 repository.acceptMessage(message)
 context.address = context.address + 1
 ```

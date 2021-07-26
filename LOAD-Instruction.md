@@ -21,7 +21,7 @@ bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-variable = context.variables.get(operand)
+variable = context.variables.get(context.operand)
 task.components.push(variable)
 context.address = context.address + 1
 ```
@@ -44,7 +44,7 @@ The bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-citation = context.variables.get(operand)
+citation = context.variables.get(context.operand)
 document = repository.retrieveDocument(citation)
 task.components.push(document)
 context.address = context.address + 1
@@ -68,7 +68,7 @@ for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-name = context.variables.get(operand)
+name = context.variables.get(context.operand)
 contract = repository.retrieveContract(name)
 task.components.push(contract)
 context.address = context.address + 1
@@ -92,7 +92,7 @@ _bag_ operand.  The bytecode for this instruction has the form:
 
 The following pseudo-code defines this instruction:
 ```
-bag = context.variables.get(operand)
+bag = context.variables.get(context.operand)
 message = repository.retrieveMessage(bag)
 if message then {
     -- the bag contained a message

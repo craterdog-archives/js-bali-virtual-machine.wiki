@@ -43,7 +43,7 @@ or _single-step_ mode which pauses between each instruction to allow debugging.
 The pseudo-code for continuous processing is defined as:
 ```
 while task.state = $active AND context.address > 0 do {
-    processor.instructions.execute(context.instruction) handle $exception matching any with {
+    processor.instructions.execute(context.instruction) handle $exception with {
         task.components.push(exception)
         processor.instructions.execute(pullException)
     }
@@ -59,7 +59,7 @@ repository.postMessage('/bali/vm/events/v1', event)
 The pseudo-code for single-step processing is defined as:
 ```
 if task.state = $active AND context.address > 0 then {
-    processor.instructions.execute(context.instruction) handle $exception matching any with {
+    processor.instructions.execute(context.instruction) handle $exception with {
         task.components.push(exception)
         processor.instructions.execute(pullException)
     }

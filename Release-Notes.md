@@ -1,5 +1,8 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
+### [Version 2.8.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.8.0)
+ * Updated package dependencies on latest versions of bali packages.
+
 ### [Version 2.7.0](https://www.npmjs.com/package/bali-virtual-machine/v/2.7.0)
  * Refactored the internal dependencies and added clarifying comments.
 

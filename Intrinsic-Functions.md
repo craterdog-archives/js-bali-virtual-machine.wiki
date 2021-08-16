@@ -84,9 +84,9 @@ specified catalog.
  * $keys: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)($itemType: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali))
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
 
-### $authority($reference)
-This function returns as text the authority part of the specified reference.
- * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
+### $authority($resource)
+This function returns as text the authority part of the specified resource.
+ * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
 ### $base2($binary, [$indentation])
@@ -311,9 +311,9 @@ This function returns the text defining the ISO 8601 standard format of the spec
  * $moment: [/bali/elements/Moment](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Moment.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: '"application/iso8601"`)
 
-### $fragment($reference)
-This function returns as text the fragment part of the specified reference.
- * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
+### $fragment($resource)
+This function returns as text the fragment part of the specified resource.
+ * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
 ### $hash($component)
@@ -353,7 +353,7 @@ This function returns the number of hours in the specified duration.
 This function returns a text HTML representation of the specified component using the
 specified style sheet for formatting.
  * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $style: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
+ * $style: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"text/html"`)
 
 ### $imaginary($number)
@@ -594,9 +594,9 @@ This function returns the parent component for the specified tree.
  * $tree: [/bali/collections/Tree](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Tree.bali)
  * $result: [/bali/collections/Tree](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Tree.bali)
 
-### $path($reference)
-This function returns as text the path part of the specified reference.
- * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
+### $path($resource)
+This function returns as text the path part of the specified resource.
+ * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
 ### $phase($number)
@@ -627,9 +627,9 @@ specified number.
  * $second: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $result: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
 
-### $query($reference)
-This function returns as text the query part of the specified reference.
- * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
+### $query($resource)
+This function returns as text the query part of the specified resource.
+ * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
 ### $queue([$items], [$parameters])
@@ -750,9 +750,9 @@ This function returns the specified scalable component multiplied by the specifi
  * $factor: [/bali/interfaces/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Numerical.bali)
  * $result: [/bali/interfaces/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Scalable.bali)
 
-### $scheme($reference)
-This function returns as text the scheme part of the specified reference.
- * $reference: [/bali/elements/Reference](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Reference.bali)
+### $scheme($resource)
+This function returns as text the scheme part of the specified resource.
+ * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
 ### $second($moment)

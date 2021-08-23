@@ -2,16 +2,8 @@
 
 ### Bali Virtual Machine Instruction Notation™
 The follow sections define the formal language specification for the _Bali Virtual Machine Instruction Notation™_.
- * [Document](#Document)
  * [Instructions](#Instructions)
  * [Tokens](#Tokens)
-
-#### Document
-This section defines the rule that is used to define a _document_. For a graphical view of this rule click [here](docs/images/DocumentSyntaxDiagram.jpg).
-
-```
-document: EOL* instructions EOL* EOF;
-```
 
 #### Instructions
 This section defines the rules that are used to define _instructions_. For a graphical view of these rules click [here](docs/images/InstructionSyntaxDiagrams.jpg).

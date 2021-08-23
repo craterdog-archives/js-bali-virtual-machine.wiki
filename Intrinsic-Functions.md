@@ -1,11 +1,11 @@
 <img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 ### Contents
- * [A - C](#AddItemCollection-Item)
- * [D - H](#DayMoment)
- * [I - M](#ImaginaryNumber)
- * [N - R](#NextIterator)
- * [S - Z](#SansFirst-Second)
+ * [`A - C`](#AddItemCollection-Item)
+ * [`D - H`](#DayMoment)
+ * [`I - M`](#ImaginaryNumber)
+ * [`N - R`](#NextIterator)
+ * [`S - Z`](#SansFirst-Second)
 
 ### $addItem($collection, $item)
 This function attempts to add the specified item to the specified collection.  It returns the

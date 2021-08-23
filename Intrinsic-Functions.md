@@ -69,11 +69,11 @@ string for the specified current version string.
 This function returns a new association between the specified key and value.
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $result: [/bali/structures/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/structures/Association.bali)
+ * $result: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
 
-### $attribute($composite, $key)
-This function returns the attribute value associated with the specified key from the specified composite.
- * $composite: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
+### $attribute($structural, $key)
+This function returns the attribute value associated with the specified key from the specified structural component.
+ * $structural: [/bali/interfaces/Structural](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Structural.bali)
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
@@ -152,6 +152,11 @@ This function returns a citation to the specified document.
 This function removes all compilation information from the specified type.
  * $type: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
+
+### $code($procedure)
+This function returns the statement tree that define the specified procedure.
+ * $procedure: [/bali/composites/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Procedure.bali)
+ * $result: [/bali/collections/Tree](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Tree.bali)
 
 ### $coinToss($weight)
 This function returns the results of a random coin toss where the coin is weighted with the specified
@@ -473,7 +478,7 @@ This function returns an iterator for the specified sequence.
 
 ### $key($association)
 This function returns the key for the specified association.
- * $association: [/bali/structures/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/structures/Association.bali)
+ * $association: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
  * $result: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
 
 ### $keys($catalog)
@@ -589,11 +594,6 @@ This function returns the catalog of parameters associated with the specified co
  * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
  * $result: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
 
-### $parent($tree)
-This function returns the parent component for the specified tree.
- * $tree: [/bali/collections/Tree](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Tree.bali)
- * $result: [/bali/collections/Tree](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Tree.bali)
-
 ### $path($resource)
 This function returns as text the path part of the specified resource.
  * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
@@ -616,9 +616,9 @@ This function returns a new random probability in the range from `0` (`false`) t
 ### $procedure($statements, [$parameters])
 This function returns a new procedure component composed of the specified statements and
 parameterized using the specified parameters.
- * $statements: [/bali/structures/Statements](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/structures/Statements.bali)
+ * $statements: [/bali/composites/Statements](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Statements.bali)
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
- * $result: [/bali/structures/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/structures/Procedure.bali)
+ * $result: [/bali/composites/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Procedure.bali)
 
 ### $product($first, $second)
 This function returns a number that is the product of the first specified number and the second
@@ -772,13 +772,13 @@ using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Set](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Set.bali)
 
-### $setAttribute($composite, $key, $value)
-This function sets the specified attribute in the specified composite component to the
-specified value.  The updated composite component is returned.
- * $composite: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
+### $setAttribute($structural, $key, $value)
+This function sets the specified attribute in the specified structural component to the
+specified value.  The updated structural component is returned.
+ * $structural: [/bali/interfaces/Structural](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Structural.bali)
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $result: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
+ * $result: [/bali/interfaces/Structural](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Structural.bali)
 
 ### $setItem($list, $index, $item)
 This function sets the value at the specified index in the specified list to the specified item.  The
@@ -824,11 +824,6 @@ using the specified parameters.
  * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Stack](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Stack.bali)
-
-### $statements($procedure)
-This function returns the statement tree that define the specified procedure.
- * $procedure: [/bali/structures/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/structures/Procedure.bali)
- * $result: [/bali/collections/Tree](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Tree.bali)
 
 ### $sum($first, $second)
 This function returns the sum of the two specified scalables.  Both scalables must
@@ -900,7 +895,7 @@ This function returns the name of the type of the specified component.
 
 ### $value($association)
 This function returns the value for the specified association.
- * $association: [/bali/structures/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/structures/Association.bali)
+ * $association: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
 ### $weeks($duration)

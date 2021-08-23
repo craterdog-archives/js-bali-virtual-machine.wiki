@@ -1,0 +1,14 @@
+#!/bin/bash
+
+functions=scripts/functions.txt
+definitions=scripts/definitions.txt
+project=../../source/js-bali-type-compiler
+
+# extract the intrinsic functions from the compiler
+grep "^        \$[a-z][a-zA-Z0-9]*: " ${project}/src/Intrinsics.js | cut -f9 -d' ' | cut -f1 -d: | sort > ${functions}
+sed -i '' '/^\$invalid/d' ${functions}
+
+# extract the definitions from the wiki page
+grep "^### \$[a-z][a-zA-Z0-9]*(" Intrinsic-Functions.md | cut -f2 -d' ' | cut -f1 -d'(' | sort > ${definitions}
+
+diff ${functions} ${definitions}

@@ -7,7 +7,6 @@ $arcsine
 $arctangent
 $areEqual
 $areSame
-$areValid
 $association
 $attribute
 $attributes
@@ -68,6 +67,7 @@ $isEmpty
 $isInfinite
 $isLess
 $isMore
+$isNext
 $isParameterized
 $isType
 $isUndefined
@@ -91,6 +91,7 @@ $month
 $months
 $next
 $nextVersion
+$node
 $not
 $now
 $or
@@ -143,7 +144,6 @@ $toEnd
 $toSlot
 $toStart
 $top
-$tree
 $type
 $value
 $weeks

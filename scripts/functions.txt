@@ -130,6 +130,7 @@ $set
 $setAttribute
 $setItem
 $setParameter
+$setValue
 $shuffleItems
 $sine
 $size

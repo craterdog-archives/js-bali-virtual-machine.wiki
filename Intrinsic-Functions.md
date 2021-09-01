@@ -810,6 +810,13 @@ updated component is returned.
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
+### $setValue($association, $value)
+This function sets the value of the specified association to the specified value.  The updated association
+is returned.
+ * $association: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+ * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+ * $result: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+
 ### $shuffleItems($list)
 This function randomly shuffles the order of the items in the specified list.  The updated list is returned.
  * $list: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)

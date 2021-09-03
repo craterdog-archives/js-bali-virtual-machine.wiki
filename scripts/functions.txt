@@ -24,6 +24,7 @@ $comparison
 $compileType
 $complement
 $component
+$concatenation
 $conjugate
 $cosine
 $day
@@ -52,11 +53,14 @@ $insertItem
 $integer
 $interfaces
 $inverse
+$isLess
+$isMore
 $item
 $iterator
 $key
 $last
 $later
+$levels
 $list
 $logarithm
 $magnitude
@@ -67,6 +71,7 @@ $minutes
 $month
 $months
 $next
+$nextVersion
 $node
 $not
 $now

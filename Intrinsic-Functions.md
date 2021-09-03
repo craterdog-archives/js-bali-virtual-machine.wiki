@@ -168,6 +168,13 @@ This function returns the component defined by the specified source text.
  * $source: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"application/bali"`)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
+### $concatenation($first, $second)
+This function returns a new chainable component that is the result of appending the second specified
+chainable component to the first specified chainable component.  Both components must be of the same type.
+ * $first: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
+ * $second: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
+ * $result: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
+
 ### $conjugate($number)
 This function returns the complex conjugate of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
@@ -337,6 +344,20 @@ This function returns the inverse of the specified scalable component.
  * $scalable: [/bali/libraries/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Scalable.bali)
  * $result: [/bali/libraries/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Scalable.bali)
 
+### $isLess($first, $second)
+This function determines whether or not the value of the first specified component is less
+than the value of the second specified component.
+ * $first: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
+ * $second: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
+
+### $isMore($first, $second)
+This function determines whether or not the value of the first specified component is more
+than the value of the second specified component.
+ * $first: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
+ * $second: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
+
 ### $item($sequential, $index)
 This function returns the item that is at the specified index in the specified sequence.
  * $sequential: [/bali/interfaces/Sequential](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Sequential.bali)
@@ -364,6 +385,12 @@ by the specified duration of time.
  * $moment: [/bali/elements/Moment](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Moment.bali)
  * $duration: [/bali/elements/Duration](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Duration.bali)
  * $result: [/bali/elements/Moment](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Moment.bali)
+
+### $levels($version)
+This function returns a list of numbers corresponding to the version levels for the specified
+version string.
+ * $version: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
+ * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)($itemType: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali))
 
 ### $list([$items], [$parameters])
 This function returns a new list containing the specified items and parameterized
@@ -418,6 +445,13 @@ This function returns the number of months in the specified duration.
 This function returns the item following the current slot position for the specified iterator.
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+
+### $nextVersion($version, [$level])
+This function returns the next version string for the specified version string incremented at
+the specified level.
+ * $version: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
+ * $level: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `0..`)
+ * $result: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
 
 ### $node($type, [$children])
 This function returns a new node component of the specified type name containing the specified

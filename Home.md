@@ -12,7 +12,7 @@ implements the _structural_ aspects of the [Bali Nebula™](https://github.com/c
 the [Bali Virtual Machine™](https://github.com/craterdog-bali/js-bali-component-framework/wiki)
 implements the _procedural_ aspects.
 
-![Pyramid](docs/images/BaliPyramid.png)
+![Pyramid](docs/images/Pyramid.png)
 
 This project defines a _virtual processor_ that is used by the Bali Virtual Machine™ to process _messages_
 that have been sent to _components_ defined using the

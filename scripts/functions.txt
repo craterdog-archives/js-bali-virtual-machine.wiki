@@ -17,15 +17,16 @@ $binary
 $boolean
 $bytes
 $catalog
+$chain
 $citation
 $code
 $coinToss
-$comparison
+$comparator
 $compileType
 $complement
 $component
-$concatenation
 $conjugate
+$connector
 $cosine
 $day
 $days
@@ -58,6 +59,7 @@ $isMore
 $item
 $iterator
 $key
+$keys
 $last
 $later
 $levels
@@ -76,7 +78,7 @@ $node
 $not
 $now
 $or
-$parameter
+$parameters
 $path
 $phase
 $previous
@@ -88,6 +90,7 @@ $quotient
 $radians
 $random
 $range
+$ranking
 $real
 $reciprocal
 $remainder
@@ -114,6 +117,8 @@ $shuffleItems
 $sine
 $size
 $sortItems
+$sorter
+$source
 $stack
 $sum
 $supplement

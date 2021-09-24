@@ -62,7 +62,7 @@ This function determines whether or not the specified components are actually th
 This function returns a new association between the specified key and value.
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $result: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+ * $result: [/bali/collections/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Association.bali)
 
 ### $attribute($structural, $key)
 This function returns the attribute value associated with the specified key from the specified structural component.
@@ -129,6 +129,13 @@ using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
 
+### $chain($first, $second)
+This function returns a new chainable component that is the result of appending the second specified
+chainable component to the first specified chainable component.  Both components must be of the same type.
+ * $first: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
+ * $second: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
+ * $result: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
+
 ### $citation($document)
 This function returns a citation to the specified document.
  * $document: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
@@ -136,8 +143,8 @@ This function returns a citation to the specified document.
 
 ### $code($procedure)
 This function returns the statement tree structure that define the specified procedure.
- * $procedure: [/bali/composites/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Procedure.bali)
- * $result: [/bali/composites/Node](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Node.bali)
+ * $procedure: [/bali/trees/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Procedure.bali)
+ * $result: [/bali/trees/Node](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Node.bali)
 
 ### $coinToss($weight)
 This function returns the results of a random coin toss where the coin is weighted with the specified
@@ -145,12 +152,10 @@ probability.
  * $weight: [/bali/elements/Probability](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Probability.bali)
  * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
 
-### $comparison($first, $second)
-This function returns an integer in the range `-1..1` describing whether the first specified
-component is less than (`-1`), equal to (`0`), or greater than (`1`) the second specified component.
- * $first: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
- * $second: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
- * $result: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `-1..1`)
+### $comparator()
+This function returns a canonical comparator agent that can be used to rank components in their _natural_
+order.
+ * $result: [/bali/abstractions/Comparator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Comparator.bali)
 
 ### $compileType($type)
 This function compiles the specified type document and returns the updated document.
@@ -168,17 +173,15 @@ This function returns the component defined by the specified source text.
  * $source: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"application/bali"`)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
-### $concatenation($first, $second)
-This function returns a new chainable component that is the result of appending the second specified
-chainable component to the first specified chainable component.  Both components must be of the same type.
- * $first: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
- * $second: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
- * $result: [/bali/libraries/Chainable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Chainable.bali)
-
 ### $conjugate($number)
 This function returns the complex conjugate of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $result: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
+
+### $connector($range)
+This function returns the endpoint inclusion connector text string for the specified range.
+ * $range: [/bali/collection/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collection/Range.bali)
+ * $result: [/bali/strings/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/strings/Text.bali)
 
 ### $cosine($angle)
 This function returns a number that is the ratio of the adjacent side to the hypotenuse of a right
@@ -215,11 +218,9 @@ be of the same type.
  * $second: [/bali/libraries/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Scalable.bali)
  * $result: [/bali/libraries/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Scalable.bali)
 
-### $document($component, [$indentation])
-This function returns a text document representation of the specified component prepending
-the specified indentation to each line.
+### $document($component)
+This function returns a text document representation of the specified component.
  * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $indentation: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `0..10`)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"application/bali"`)
 
 ### $doesMatch($component, $pattern)
@@ -371,8 +372,13 @@ This function returns an iterator for the specified sequence.
 
 ### $key($association)
 This function returns the key for the specified association.
- * $association: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+ * $association: [/bali/collections/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Association.bali)
  * $result: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
+
+### $keys($catalog)
+This function returns the list of keys for the specified catalog.
+ * $catalog: [/bali/collection/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collection/Catalog.bali)
+ * $result: [/bali/collection/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collection/List.bali)
 
 ### $last($range)
 This function returns the last number in the specified range, or `none` if it does not exist.
@@ -458,7 +464,7 @@ This function returns a new node component of the specified type name containing
 children nodes.
  * $type: [/bali/elements/Name](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Name.bali)
  * $children: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
- * $result: [/bali/composites/Node](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Node.bali)
+ * $result: [/bali/trees/Node](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Node.bali)
 
 ### $not($logical)
 This function returns the logical inverse (NOT) of the specified logical component.
@@ -476,12 +482,10 @@ The logical components must be of the same type.
  * $second: [/bali/libraries/Logical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Logical.bali)
  * $result: [/bali/libraries/Logical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Logical.bali)
 
-### $parameter($component, $key)
-This function returns the parameter value associated with the specified key in the parameters
-for the specified component, or `none` if the parameter does not exist.
+### $parameters($component)
+This function returns the catalog of parameters associated with the specified component.
  * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
- * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+ * $result: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
 
 ### $path($resource)
 This function returns as text the path part of the specified resource.
@@ -501,9 +505,9 @@ This function returns the item preceding the current slot position for the speci
 ### $procedure($statements, [$parameters])
 This function returns a new procedure component composed of the specified statements and
 parameterized using the specified parameters.
- * $statements: [/bali/composites/Statements](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Statements.bali)
+ * $statements: [/bali/trees/Statements](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Statements.bali)
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
- * $result: [/bali/composites/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Procedure.bali)
+ * $result: [/bali/trees/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Procedure.bali)
 
 ### $product($first, $second)
 This function returns a number that is the product of the first specified number and the second
@@ -547,6 +551,12 @@ parameterized by the specified parameters.
  * $last: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/elements/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Range.bali)
+
+### $ranking($first, $second)
+This function returns the relative ranking of the specified components using a canonical comparator.
+ * $first: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+ * $second: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+ * $result: [/bali/libraries/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Numerical.bali)
 
 ### $real($numerical)
 This function returns the value of a numerical component as a real number.
@@ -682,9 +692,9 @@ updated component is returned.
 ### $setValue($association, $value)
 This function sets the value of the specified association to the specified value.  The updated association
 is returned.
- * $association: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+ * $association: [/bali/collections/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Association.bali)
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $result: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+ * $result: [/bali/collections/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Association.bali)
 
 ### $shuffleItems($list)
 This function randomly shuffles the order of the items in the specified list.  The updated list is returned.
@@ -707,6 +717,19 @@ This function places the items in the specified sortable collection in their _na
 updated sortable collection is returned.
  * $sortable: [/bali/interfaces/Sortable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Sequential.bali)
  * $result: [/bali/interfaces/Sortable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Sequential.bali)
+
+### $sorter([$comparator])
+This function returns a merge sorter agent that can be used to sort the items in a sortable collection using the
+specified comparator agent.
+ * $comparator: [/bali/abstractions/Comparator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Comparator.bali)
+ * $result: [/bali/abstractions/Sorter](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Sorter.bali)
+
+### $source($component, [$indentation])
+This function returns a text narrative representation of the specified component prepending
+the specified indentation to each line.
+ * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+ * $indentation: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `[0..10]`)
+ * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"application/bali"`)
 
 ### $stack([$items], [$parameters])
 This function returns a new stack containing the specified items and parameterized
@@ -766,7 +789,7 @@ sequence being iterated over.
 
 ### $value($association)
 This function returns the value for the specified association.
- * $association: [/bali/composites/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/composites/Association.bali)
+ * $association: [/bali/collections/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Association.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
 ### $weeks($duration)

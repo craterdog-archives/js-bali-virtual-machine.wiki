@@ -64,9 +64,9 @@ This function returns a new association between the specified key and value.
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
  * $result: [/bali/collections/Association](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Association.bali)
 
-### $attribute($structural, $key)
-This function returns the attribute value associated with the specified key from the specified structural component.
- * $structural: [/bali/interfaces/Structural](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Structural.bali)
+### $attribute($composite, $key)
+This function returns the attribute value associated with the specified key from the specified composite component.
+ * $composite: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
@@ -122,10 +122,8 @@ This function returns a binary string containing the bytes that make up the spec
  * $tag: [/bali/elements/Tag](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Tag.bali)
  * $result: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
 
-### $catalog([$items], [$parameters])
-This function returns a new catalog containing the specified items and parameterized
-using the specified parameters.
- * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+### $catalog([$parameters])
+This function returns a new empty catalog parameterized using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
 
@@ -398,10 +396,8 @@ version string.
  * $version: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)($itemType: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali))
 
-### $list([$items], [$parameters])
-This function returns a new list containing the specified items and parameterized
-using the specified parameters.
- * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+### $list([$parameters])
+This function returns a new empty list parameterized using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
 
@@ -459,11 +455,9 @@ the specified level.
  * $level: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `0..`)
  * $result: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
 
-### $node($type, [$children])
-This function returns a new node component of the specified type name containing the specified
-children nodes.
+### $node($type)
+This function returns a new empty node component of the specified type name.
  * $type: [/bali/elements/Name](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Name.bali)
- * $children: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
  * $result: [/bali/trees/Node](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Node.bali)
 
 ### $not($logical)
@@ -502,10 +496,10 @@ This function returns the item preceding the current slot position for the speci
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
-### $procedure($statements, [$parameters])
-This function returns a new procedure component composed of the specified statements and
-parameterized using the specified parameters.
- * $statements: [/bali/trees/Statements](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Statements.bali)
+### $procedure($code, [$parameters])
+This function returns a new procedure component containing the specified code and parameterized using
+the specified parameters.
+ * $code: [/bali/trees/Code](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Code.bali)
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/trees/Procedure](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/trees/Procedure.bali)
 
@@ -521,10 +515,8 @@ This function returns as text the query part of the specified resource.
  * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $queue([$items], [$parameters])
-This function returns a new queue containing the specified items and parameterized
-using the specified parameters.
- * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+### $queue([$parameters])
+This function returns a new empty queue parameterized using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Queue](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Queue.bali)
 
@@ -644,20 +636,18 @@ This function returns the number of seconds in the specified duration.
  * $duration: [/bali/elements/Duration](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Duration.bali)
  * $result: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
 
-### $set([$items], [$parameters])
-This function returns a new set containing the specified items and parameterized
-using the specified parameters.
- * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+### $set([$parameters])
+This function returns a new empty set parameterized using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Set](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Set.bali)
 
-### $setAttribute($structural, $key, $value)
-This function sets the specified attribute in the specified structural component to the
-specified value.  The updated structural component is returned.
- * $structural: [/bali/interfaces/Structural](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Structural.bali)
+### $setAttribute($composite, $key, $value)
+This function sets the specified attribute in the specified composite component to the
+specified value.  The updated composite component is returned.
+ * $composite: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
  * $key: [/bali/abstractions/Element](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Element.bali)
  * $value: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $result: [/bali/interfaces/Structural](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Structural.bali)
+ * $result: [/bali/interfaces/Composite](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Composite.bali)
 
 ### $setFirst($range, $value)
 This function sets the first value of the specified range to the specified value.  The updated range
@@ -731,10 +721,8 @@ the specified indentation to each line.
  * $indentation: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)($range: `[0..10]`)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"application/bali"`)
 
-### $stack([$items], [$parameters])
-This function returns a new stack containing the specified items and parameterized
-using the specified parameters.
- * $items: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+### $stack([$parameters])
+This function returns a new empty stack parameterized using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/collections/Stack](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Stack.bali)
 

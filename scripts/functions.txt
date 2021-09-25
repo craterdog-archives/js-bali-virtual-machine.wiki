@@ -9,8 +9,8 @@ $areSame
 $association
 $attribute
 $authority
+$base02
 $base16
-$base2
 $base32
 $base64
 $binary
@@ -49,6 +49,7 @@ $hash
 $head
 $hour
 $hours
+$html
 $imaginary
 $insertItem
 $integer
@@ -128,6 +129,7 @@ $toEnd
 $toSlot
 $toStart
 $top
+$validVersion
 $value
 $weeks
 $xor

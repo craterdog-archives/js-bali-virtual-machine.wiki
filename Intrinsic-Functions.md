@@ -75,7 +75,7 @@ This function returns as text the authority part of the specified resource.
  * $resource: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)
 
-### $base2($binary, [$indentation])
+### $base02($binary, [$indentation])
 This function returns as text a base 2 encoding of the specified binary string prepending the
 specified indentation to each line.
  * $binary: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
@@ -307,9 +307,9 @@ This function returns the number of hours in the specified duration.
  * $duration: [/bali/elements/Duration](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Duration.bali)
  * $result: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
 
-### $HTML($component, $style)
-This function returns a text HTML representation of the specified component using the
-specified style sheet for formatting.
+### $html($component, $style)
+This function returns an HTML representation of the specified component using the specified style sheet for
+formatting.
  * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
  * $style: [/bali/elements/Resource](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Resource.bali)
  * $result: [/bali/elements/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Text.bali)($mediaType: `"text/html"`)
@@ -774,6 +774,13 @@ This function moves the specified iterator to the slot that is just before the f
 sequence being iterated over.
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
+
+### $validVersion($current, $next)
+This function determines whether or not the specified next version string is a valid subsequent version string
+for the specified version string.
+ * $current: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
+ * $next: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
 
 ### $value($association)
 This function returns the value for the specified association.

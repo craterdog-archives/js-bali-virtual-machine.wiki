@@ -247,6 +247,11 @@ by the specified duration of time.
  * $duration: [/bali/elements/Duration](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Duration.bali)
  * $result: [/bali/elements/Moment](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Moment.bali)
 
+### $effective($range)
+This function the effective range of integers for the specified range.
+ * $range: [/bali/collections/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Range.bali)
+ * $result: [/bali/collections/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Range.bali)
+
 ### $exponential($base, $exponent)
 This function returns the number which is the specified base number raised to the specified
 exponent.
@@ -342,6 +347,11 @@ specified component.
 This function returns the inverse of the specified scalable component.
  * $scalable: [/bali/libraries/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Scalable.bali)
  * $result: [/bali/libraries/Scalable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Scalable.bali)
+
+### $isEnumerable($range)
+This function determines whether or not the specified ranges is an enumerable range of integers.
+ * $range: [/bali/collections/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Range.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
 
 ### $isLess($first, $second)
 This function determines whether or not the value of the first specified component is less

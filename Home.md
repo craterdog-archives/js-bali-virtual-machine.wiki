@@ -42,7 +42,7 @@ example shows the machine instructions that implement a "Hello World!" example.
 ```
     1.PublishStatement:
     NOTE --Save the name of the global event bag.
-    PUSH LITERAL `/bali/vm/events/v1`
+    PUSH LITERAL `/nebula/vm/events/v1`
     SAVE VARIABLE $bag-2
     NOTE --Publish an event to the global event bag.
     PUSH LITERAL `"Hello World!"`

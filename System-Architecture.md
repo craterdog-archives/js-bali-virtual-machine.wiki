@@ -7,9 +7,12 @@
 
 ### Overview
 The Bali Virtual Machine™ consists of a set of _processors_ that run (on demand) in the Bali Nebula™ and are
-used to execute _tasks_.  When a new task is placed in the virtual machine's task bag, an instance of a
-processor is spawned and handed the task to execute.  Once the processor has finished executing the task, or
-an unhandled exception is thrown by the task, the processor is given another task to execute or is shutdown.
+used to process _messages_.  When a new message is sent to a component residing in the Bali Nebula™ a new task
+is placed in the virtual machine's task bag to process the messsage.  While the task bag still contains tasks,
+processor instances are created to handle each task.  Each task is removed from the task bag and given to a
+processor for processing.  When a task is waiting on an event, the task is returned to the bag to be processed
+later. When a processor has finished processing a task, or an unhandled exception was thrown by the task, the
+processor is given another task to process or is shutdown.
 
 ![Architecture](docs/images/Architecture.jpg)
 
@@ -42,30 +45,36 @@ or _single-step_ mode which pauses between each instruction to allow debugging.
 
 The pseudo-code for continuous processing is defined as:
 ```
-while task.state = $active AND context.address > 0 do {
-    processor.instructions.execute(context.instruction) handle $exception with {
-        task.components.push(exception)
-        processor.instructions.execute(22528)  -- PULL EXCEPTION
-    }
+while task.isReady() do {
+    processor.step()
 }
-event = [
-    $tag: task.tag
-    $type: task.state
-    $task: task
-]
-repository.postMessage('/bali/vm/events/v1', event)
+if task.isDone() {
+    publish [
+        $tag: tag()
+        $attributes: [
+            $task: task[$tag]
+            $account: task[$account]
+            $cost: task[$clock]
+            $target: task[$target]
+            $message: task[$message]
+            $parameters: task[$parameters]
+            $response: task[$response]
+        ]
+    ]($type: /nebula/events/TaskCompleted/v1)
+} else {
+    post task to /nebula/bags/Tasks/v1
+}
+processor.reset()
+post processor to /nebula/bags/Processors/v1
 ```
 
 The pseudo-code for single-step processing is defined as:
 ```
-if task.state = $active AND context.address > 0 then {
-    processor.instructions.execute(context.instruction) handle $exception with {
-        task.components.push(exception)
-        processor.instructions.execute(22528)  -- PULL EXCEPTION
-    }
-    return true  -- an instruction was executed
+if task.isReady() then {
+    processor.step()
+    return true
 }
-return false  -- an instruction was NOT executed
+return false
 ```
 
 ### Task
@@ -75,16 +84,16 @@ A task maintains the set of attributes that capture the current processing state
 
 This state can be stored in a document and placed in a task bag when there is no processor currently
 processing it.  A task consists of the following attributes.
- * **task tag** - the unique identifier for the task being processed.
- * **task state** - the current state of the processing (`$active`, `$frozen`, `$paused`, `$completed`,
+ * **tag** - the unique identifier for the task being processed.
+ * **state** - the current state of the processing (`$active`, `$frozen`, `$paused`, `$completed`,
    `$abandoned`).
- * **account tag** - the identifier for the account of the entity that requested the processing.
- * **token count** - the number of tokens that were allocated by the entity to pay for the processing of
+ * **account** - the identifier for the account of the entity that requested the processing.
+ * **tokens** - the number of tokens that were allocated by the entity to pay for the processing of
    this task.
- * **clock cycles** - the number of instructions that have been executed for this task thus far.
+ * **clock** - the number of instructions that have been executed for this task thus far.
  * **response** - the response to the initial message that spawned this task.
- * **component stack** - a stack containing the components being operated on by the instructions.
- * **context stack** - a stack of invocation contexts for the messages being processed as part of this task.
+ * **components** - a stack containing the components being operated on by the instructions.
+ * **contexts** - a stack of invocation contexts for the messages being processed as part of this task.
 
 ### Context
 An invocation context maintains the attributes associated with the processing of a single message targeting
@@ -97,14 +106,14 @@ An invocation context consists of the following attributes.
  * **target** - the component that is the target of the sent message.
  * **message** - the symbol representing the message that was sent.
  * **arguments** - the list of components that were passed as arguments associated with the message.
- * **messages** - the set of possible messages defined for the target component.
- * **literals** - the set of the literal values that were defined in the original source code.
- * **constants** - the catalog of named constant values that were defined in the original source code.
- * **bytecode** - the list of the two byte representation for each assembled instruction.  The index into the
-   list is the address of the instruction (e.g. 1 for first two bytes, 2 for the second two bytes, etc.).
  * **variables** - the catalog of named variable values that were defined in the original source code or
    by the compiler as temporary variables.
+ * **constants** - the catalog of named constant values that were defined in the original source code.
+ * **literals** - the set of the literal values that were defined in the original source code.
+ * **messages** - the set of messages sent in the code being executed in this context.
  * **handlers** - a stack of exception handler addresses that is traversed each time an exception is thrown.
+ * **bytecode** - the list of the two byte representation for each assembled instruction.  The index into the
+   list is the address of the instruction (e.g. 1 for first two bytes, 2 for the second two bytes, etc.).
  * **address** - the address (index) of the next instruction to be executed.
  * **instruction** - a two byte number representing the next instruction to be executed.
 

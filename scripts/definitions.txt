@@ -39,6 +39,7 @@ $duplicate
 $duration
 $earlier
 $effective
+$emptyCollection
 $exponential
 $factorial
 $first
@@ -97,7 +98,6 @@ $ranking
 $real
 $reciprocal
 $remainder
-$removeAll
 $removeAttribute
 $removeHead
 $removeIndex

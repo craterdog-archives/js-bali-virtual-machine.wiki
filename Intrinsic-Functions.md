@@ -252,6 +252,11 @@ This function the effective range of integers for the specified range.
  * $range: [/bali/collections/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Range.bali)
  * $result: [/bali/collections/Range](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Range.bali)
 
+### $emptyCollection($collection)
+This function removes all items from the specified collection.  It returns the updated collection.
+ * $collection: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+ * $result: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
+
 ### $exponential($base, $exponent)
 This function returns the number which is the specified base number raised to the specified
 exponent.
@@ -576,11 +581,6 @@ and the second specified number.
  * $first: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $second: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $result: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
-
-### $removeAll($collection)
-This function removes all items from the specified collection.  It returns the updated collection.
- * $collection: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
- * $result: [/bali/abstractions/Collection](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Collection.bali)
 
 ### $removeAttribute($catalog, $key)
 This function removes from the specified catalog the value associated with the specified key.  The

@@ -1,14 +1,21 @@
 #!/bin/bash
 
+symbols=scripts/symbols.txt
 functions=scripts/functions.txt
 definitions=scripts/definitions.txt
-project=../../source/js-bali-type-compiler
+compiler=../../source/js-bali-type-compiler
+vm=../../source/js-bali-virtual-machine
 
-# extract the intrinsic functions from the compiler
-grep "^        \$[a-z][a-zA-Z0-9]*: " ${project}/src/Intrinsics.js | cut -f9 -d' ' | cut -f1 -d: | sort > ${functions}
+# extract the intrinsic symbols from the compiler
+grep "^    '\\$" ${compiler}/src/Assembler.js | cut -f5 -d' ' | cut -f2 -d"'" | sort > ${symbols}
+sed -i '' '/^\$invalid/d' ${symbols}
+
+# extract the intrinsic functions from the vm
+grep "^        \$[a-z][a-zA-Z0-9]*: " ${vm}/src/Intrinsics.js | cut -f9 -d' ' | cut -f1 -d: | sort > ${functions}
 sed -i '' '/^\$invalid/d' ${functions}
 
 # extract the definitions from the wiki page
 grep "^### \$[a-z][a-zA-Z0-9]*(" Intrinsic-Functions.md | cut -f2 -d' ' | cut -f1 -d'(' | sort > ${definitions}
 
-diff ${functions} ${definitions}
+diff ${definitions} ${symbols}
+diff ${symbols} ${functions}

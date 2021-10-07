@@ -22,7 +22,6 @@ $citation
 $code
 $coinToss
 $comparator
-$compileType
 $complement
 $component
 $conjugate

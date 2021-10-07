@@ -67,10 +67,10 @@ and modifier:
 [017]:    A816    51   22     DROP DOCUMENT 22
 [018]:    B017    52   23     DROP CONTRACT 23
 [019]:    B818    53   24     DROP MESSAGE 24
-[01A]:    C019    60   25     CALL $compileType
-[01B]:    C81A    61   26     CALL $complement WITH 1 ARGUMENT
-[01C]:    D01B    62   27     CALL $component WITH 2 ARGUMENTS
-[01D]:    D81C    63   28     CALL $conjugate WITH 3 ARGUMENTS
+[01A]:    C019    60   25     CALL $complement
+[01B]:    C81A    61   26     CALL $component WITH 1 ARGUMENT
+[01C]:    D01B    62   27     CALL $conjugate WITH 2 ARGUMENTS
+[01D]:    D81C    63   28     CALL $connector WITH 3 ARGUMENTS
 [01E]:    E01D    70   29     SEND 29 TO COMPONENT
 [01F]:    E81E    71   30     SEND 30 TO COMPONENT WITH ARGUMENTS
 [020]:    F01F    72   31     SEND 31 TO DOCUMENT

@@ -155,11 +155,6 @@ This function returns a canonical comparator agent that can be used to rank comp
 order.
  * $result: [/bali/abstractions/Comparator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Comparator.bali)
 
-### $compileType($type)
-This function compiles the specified type document and returns the updated document.
- * $type: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
- * $result: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
-
 ### $complement($angle)
 This function returns an angle component that is the complement of the specified angle component. The
 complementary angle adds to the specified angle to equal `π/2`.

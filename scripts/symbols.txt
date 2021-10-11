@@ -53,6 +53,7 @@ $hours
 $html
 $imaginary
 $insertItem
+$insertItems
 $integer
 $interfaces
 $inverse
@@ -100,6 +101,7 @@ $remainder
 $removeAttribute
 $removeHead
 $removeIndex
+$removeIndices
 $removeItem
 $removeTop
 $reverseItems

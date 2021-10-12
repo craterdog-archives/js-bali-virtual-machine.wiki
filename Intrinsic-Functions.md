@@ -324,11 +324,19 @@ This function returns the imaginary part of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $result: [/bali/libraries/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Numerical.bali)
 
-### $insertItem($list, $index, $item)
-This function inserts the specified item into the specified list at the specified index.
+### $insertItem($list, $slot, $item)
+This function inserts the specified item into the specified list in the specified slot.
 It returns the updated list.
  * $list: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
- * $index: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
+ * $slot: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
+ * $item: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
+ * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
+
+### $insertItems($list, $slot, $item)
+This function inserts the specified sequence of items into the specified list in the specified slot.
+It returns the updated list.
+ * $list: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
+ * $slot: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
  * $item: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
 
@@ -590,10 +598,16 @@ This function removes from the specified queue the head item and returns it.
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
 
 ### $removeIndex($list, $index)
-This function removes from the specified list the item at the specified index.  The updated
-list is returned.
+This function removes from the specified list the item at the specified index.  The removed item is returned.
  * $list: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
  * $index: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
+ * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
+
+### $removeIndices($list, $indices)
+This function removes from the specified list the items at the specified indices.  The indices must be in
+increasing order or the results are unpredictable.  A list of the removed items is returned.
+ * $list: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
+ * $indices: [/bali/interfaces/Sequential](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Sequential.bali)($itemType: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
  * $result: [/bali/collections/List](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/List.bali)
 
 ### $removeItem($set, $item)

@@ -110,13 +110,6 @@ parameterized using the specified parameters.
  * $parameters: [/bali/collections/Catalog](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/collections/Catalog.bali)
  * $result: [/bali/elements/Binary](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Binary.bali)
 
-### $boolean($component)
-This function determines whether or not the specified component has an _interesting_ value.  Values
-that are not considered interesting include `none`, `""`, `''`, `[ ]`, `[:]`, `false`, `0`, and
-probabilities that are less than `.5`.
- * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
- * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
-
 ### $bytes($tag)
 This function returns a binary string containing the bytes that make up the specified tag.
  * $tag: [/bali/elements/Tag](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Tag.bali)
@@ -373,6 +366,18 @@ This function determines whether or not the value of the first specified compone
 than the value of the second specified component.
  * $first: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
  * $second: [/bali/interfaces/Comparable](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Comparable.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
+
+### $isNegative($polarized)
+This function determines whether or not the specified polarized component has a negative numerical value.
+ * $polarized: [/bali/interfaces/Polararized](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Polararized.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
+
+### $isSignificant($component)
+This function determines whether or not the specified component has an _interesting_ value.  Values
+that are **not** considered interesting include `none`, `false`, `""`, `''`, `[ ]`, `[:]`, `0`, `0%`, `~0`,
+`~P0D`and probabilities that are less than `.5`.
+ * $component: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
  * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
 
 ### $item($sequential, $index)

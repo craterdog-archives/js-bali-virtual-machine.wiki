@@ -14,7 +14,6 @@ $base16
 $base32
 $base64
 $binary
-$boolean
 $bytes
 $catalog
 $chain
@@ -60,6 +59,8 @@ $inverse
 $isEnumerable
 $isLess
 $isMore
+$isNegative
+$isSignificant
 $item
 $iterator
 $key

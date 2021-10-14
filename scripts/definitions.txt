@@ -71,13 +71,14 @@ $levels
 $list
 $logarithm
 $magnitude
+$matchesText
 $millisecond
 $milliseconds
 $minute
 $minutes
 $month
 $months
-$next
+$nextItem
 $nextVersion
 $node
 $not
@@ -86,7 +87,7 @@ $or
 $parameters
 $path
 $phase
-$previous
+$previousItem
 $procedure
 $product
 $query
@@ -133,7 +134,6 @@ $toEnd
 $toSlot
 $toStart
 $top
-$validVersion
 $value
 $weeks
 $xor

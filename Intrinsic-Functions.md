@@ -436,6 +436,12 @@ This function returns the magnitude of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $result: [/bali/libraries/Numerical](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/libraries/Numerical.bali)
 
+### $matchesText($pattern, $text)
+This function determines whether or not the specified pattern matches the specified text string.
+ * $pattern: [/bali/elements/Pattern](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Pattern.bali)
+ * $text: [/bali/strings/Text](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/strings/Text.bali)
+ * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
+
 ### $millisecond($moment)
 This function returns a number representing the millisecond part of the specified moment.
  * $moment: [/bali/elements/Moment](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Moment.bali)
@@ -466,7 +472,7 @@ This function returns the number of months in the specified duration.
  * $duration: [/bali/elements/Duration](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Duration.bali)
  * $result: [/bali/interfaces/Discrete](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/interfaces/Discrete.bali)
 
-### $next($iterator)
+### $nextItem($iterator)
 This function returns the item following the current slot position for the specified iterator.
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
@@ -514,7 +520,7 @@ This function returns the phase angle of the specified complex number.
  * $number: [/bali/elements/Number](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Number.bali)
  * $result: [/bali/elements/Angle](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Angle.bali)
 
-### $previous($iterator)
+### $previousItem($iterator)
 This function returns the item preceding the current slot position for the specified iterator.
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Component](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Component.bali)
@@ -798,13 +804,6 @@ This function moves the specified iterator to the slot that is just before the f
 sequence being iterated over.
  * $iterator: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
  * $result: [/bali/abstractions/Iterator](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/abstractions/Iterator.bali)
-
-### $validVersion($current, $next)
-This function determines whether or not the specified next version string is a valid subsequent version string
-for the specified version string.
- * $current: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
- * $next: [/bali/elements/Version](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Version.bali)
- * $result: [/bali/elements/Boolean](https://github.com/craterdog-bali/bali-core-components/blob/master/src/bali/elements/Boolean.bali)
 
 ### $value($association)
 This function returns the value for the specified association.
